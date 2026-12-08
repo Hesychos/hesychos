@@ -26,13 +26,20 @@
 
 {% block content %}
   {% if not (page and page.is_homepage) %}
-    {% set ns = namespace(parent_url="", parent_title="") %}
+    {% set ns = namespace(parent_url="", parent_title="", sub_items=[]) %}
     {% for sec in nav.items %}
       {% if sec.active and not (sec.is_page and sec.is_homepage) %}
         {% set sec_url = sec.url or (sec.children[0].url if sec.children else "") %}
         {% if sec_url and sec_url != page.url %}
           {% set ns.parent_url = sec_url %}
           {% set ns.parent_title = sec.title %}
+        {% elif sec.children %}
+          {% for child in sec.children %}
+            {% set c_url = child.url or (child.children[0].url if child.children else "") %}
+            {% if c_url and c_url != page.url %}
+              {% set ns.sub_items = ns.sub_items + [{"title": child.title, "url": c_url}] %}
+            {% endif %}
+          {% endfor %}
         {% endif %}
       {% endif %}
     {% endfor %}
@@ -45,4 +52,15 @@
     </div>
   {% endif %}
   {{ super() }}
+  {% if not (page and page.is_homepage) and ns.sub_items %}
+    <nav class="hx-subnav" aria-label="小栏目导览">
+      <ul class="hx-subnav-list">
+        {% for item in ns.sub_items %}
+          <li class="hx-subnav-item">
+            <a class="hx-subnav-link" href="{{ item.url | url }}">{{ item.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
 {% endblock %}
