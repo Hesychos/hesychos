@@ -1,0 +1,1067 @@
+/* ========= 全站配色：取自封面设计 ========= */
+:root {
+  --hx-bg-light: #F1F1EC;
+  --hx-ink-light: #1B1B1B;
+  --hx-soft-light: #E3E3DC;
+  --hx-bg-dark: #191917;
+  --hx-ink-dark: #EDEDE6;
+  --hx-soft-dark: #2A2A27;
+  --hx-pop: #FFD23F;
+  --hx-hl: #FFD23F;
+  --hx-font-ui: "Gaegu", "ZCOOL KuaiLe", "Comic Sans MS", "Segoe Print", cursive;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: var(--hx-bg-light);
+  --md-default-fg-color: rgba(27, 27, 27, 0.92);
+  --md-default-fg-color--light: rgba(27, 27, 27, 0.6);
+  --md-default-fg-color--lighter: rgba(27, 27, 27, 0.32);
+  --md-default-fg-color--lightest: rgba(27, 27, 27, 0.08);
+  --md-primary-fg-color: var(--hx-bg-light);
+  --md-primary-fg-color--light: var(--hx-soft-light);
+  --md-primary-fg-color--dark: var(--hx-soft-light);
+  --md-primary-bg-color: var(--hx-ink-light);
+  --md-primary-bg-color--light: rgba(27, 27, 27, 0.6);
+  --md-accent-fg-color: #B88A00;
+  --md-accent-fg-color--transparent: rgba(255, 210, 63, 0.18);
+  --md-typeset-a-color: #8A6400;
+  --md-code-bg-color: var(--hx-soft-light);
+  --md-footer-bg-color: var(--hx-soft-light);
+  --md-footer-bg-color--dark: #D8D8D0;
+  --md-footer-fg-color: var(--hx-ink-light);
+  --md-footer-fg-color--light: rgba(27, 27, 27, 0.6);
+  --md-footer-fg-color--lighter: rgba(27, 27, 27, 0.4);
+  --md-typeset-mark-color: rgba(255, 210, 63, 0.55);
+}
+
+[data-md-color-scheme="slate"] {
+  color-scheme: dark;
+  --hx-hl: rgba(255, 210, 63, 0.42);
+  --md-hue: 60;
+  --md-default-bg-color: var(--hx-bg-dark);
+  --md-default-fg-color: rgba(237, 237, 230, 0.9);
+  --md-default-fg-color--light: rgba(237, 237, 230, 0.6);
+  --md-default-fg-color--lighter: rgba(237, 237, 230, 0.32);
+  --md-default-fg-color--lightest: rgba(237, 237, 230, 0.08);
+  --md-primary-fg-color: var(--hx-bg-dark);
+  --md-primary-fg-color--light: var(--hx-soft-dark);
+  --md-primary-fg-color--dark: var(--hx-soft-dark);
+  --md-primary-bg-color: var(--hx-ink-dark);
+  --md-primary-bg-color--light: rgba(237, 237, 230, 0.6);
+  --md-accent-fg-color: var(--hx-pop);
+  --md-accent-fg-color--transparent: rgba(255, 210, 63, 0.14);
+  --md-typeset-a-color: var(--hx-pop);
+  --md-code-bg-color: var(--hx-soft-dark);
+  --md-footer-bg-color: var(--hx-soft-dark);
+  --md-footer-bg-color--dark: #121211;
+  --md-footer-fg-color: var(--hx-ink-dark);
+  --md-footer-fg-color--light: rgba(237, 237, 230, 0.6);
+  --md-footer-fg-color--lighter: rgba(237, 237, 230, 0.4);
+  --md-typeset-mark-color: rgba(255, 210, 63, 0.35);
+}
+
+/* 页眉：与页面同色，底部固定一条细线（避免切换页面时 shadow 切换导致细线闪动） */
+.md-header,
+.md-tabs {
+  background-color: var(--md-default-bg-color);
+  color: var(--md-primary-bg-color);
+}
+
+.md-header {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+.md-header--shadow {
+  box-shadow: none !important;
+}
+
+.md-tabs {
+  display: none !important;
+}
+
+/* 代码块复制按钮提高对比度 */
+.md-typeset .md-clipboard,
+.md-typeset .md-code__button {
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .md-clipboard:hover,
+.md-typeset .md-code__button:hover {
+  color: var(--md-accent-fg-color);
+}
+
+/* ========= 全站非正文 UI 字体：与封面手写风保持一致 ========= */
+.md-header,
+.md-tabs,
+.md-nav,
+.md-search,
+.md-search__input,
+.md-search-result,
+.md-footer,
+.md-top,
+.md-path,
+.md-dialog,
+.md-banner {
+  font-family: var(--hx-font-ui);
+}
+
+.md-header__topic:first-child,
+.md-nav__title {
+  font-family: var(--hx-font-ui);
+  font-size: 1.25em;
+  font-weight: 700;
+}
+
+.md-header__topic {
+  font-family: var(--hx-font-ui);
+  font-size: 1.15em;
+}
+
+.md-tabs__link {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.md-nav {
+  font-size: 0.88rem;
+}
+
+/* 左侧子栏目与文章目录列表使用清晰黑体 */
+.md-nav--primary .md-nav__list {
+  font-family: var(--md-text-font-family), "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 0.78rem;
+}
+
+/* 6 个大栏目主页的介绍文字 */
+.md-typeset .hx-sec-intro {
+  margin-top: 1.2rem;
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.md-search__input {
+  font-size: 0.95rem;
+}
+
+.md-footer__title {
+  font-size: 1.05rem;
+}
+
+.md-footer__direction,
+.md-copyright {
+  font-size: 0.85rem;
+}
+
+.md-search__button {
+  text-transform: lowercase;
+}
+
+.md-search__form {
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.md-footer-meta {
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* ========= 左侧栏顶部返回小屋箭头按钮（移动端回退到正文上方） ========= */
+.hx-side-back {
+  display: none;
+  font-family: var(--hx-font-ui);
+}
+
+.hx-page-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+  font-family: var(--hx-font-ui);
+}
+
+@media screen and (min-width: 76.25em) {
+  /* 预先为返回键留出固定高度，避免切换页面时左侧栏目列表上下跳动闪动 */
+  .md-sidebar--primary .md-sidebar__inner {
+    position: relative;
+    padding-top: 2.35rem;
+  }
+
+  .hx-side-back {
+    position: absolute;
+    top: 0;
+    left: 0.6rem;
+    display: block;
+  }
+
+  .hx-page-bar .hx-back-room {
+    display: none;
+  }
+
+  .hx-page-bar:not(:has(.hx-relock-btn)) {
+    display: none;
+  }
+
+  .hx-page-bar:has(.hx-relock-btn) {
+    justify-content: flex-end;
+  }
+}
+
+.hx-back-room {
+  display: inline-grid;
+  min-width: 1.65rem;
+  height: 1.65rem;
+  padding: 0 0.42rem;
+  place-items: center;
+  border: 1.5px solid color-mix(in srgb, var(--md-default-fg-color) 58%, transparent);
+  border-radius: 5px;
+  color: var(--md-default-fg-color) !important;
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-decoration: none !important;
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.2s ease, border-color 0.2s ease;
+}
+
+.hx-back-room:hover,
+.hx-back-room:focus-visible {
+  border-color: var(--md-default-fg-color);
+  background: color-mix(in srgb, var(--hx-pop) 30%, transparent);
+  transform: translateX(-2px);
+}
+
+.hx-back-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.hx-back-room:hover .hx-back-arrow {
+  transform: translateX(-1px);
+}
+
+/* ========= 侧面收起式大栏目导览（点击展开） ========= */
+.hx-dock,
+.hx-dock-tab,
+.hx-dock-panel,
+.hx-dock-title,
+.hx-dock-close,
+.hx-dock-home,
+.hx-dock-nav,
+.hx-dock-link {
+  font-family: var(--hx-font-ui) !important;
+}
+
+.hx-dock-tab {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.65rem 0.45rem 0.72rem 0.38rem;
+  border: 1.8px solid color-mix(in srgb, var(--md-default-fg-color) 65%, transparent);
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  transform: translateY(-50%);
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.08);
+  transition: padding-left 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.hx-dock-tab:hover,
+.hx-dock-tab:focus-visible {
+  padding-left: 0.6rem;
+  border-color: var(--md-default-fg-color);
+  background: color-mix(in srgb, var(--hx-pop) 24%, var(--md-default-bg-color));
+}
+
+.hx-dock-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.hx-dock-label {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.08em;
+}
+
+.hx-dock.is-open .hx-dock-tab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hx-dock-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  background: rgba(0, 0, 0, 0.36);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.hx-dock.is-open .hx-dock-backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hx-dock-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: min(260px, 80vw);
+  padding: 1.2rem 1.1rem 1.5rem;
+  border-right: 1.8px solid color-mix(in srgb, var(--md-default-fg-color) 25%, transparent);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  transform: translateX(-104%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+}
+
+.hx-dock.is-open .hx-dock-panel {
+  transform: translateX(0);
+}
+
+.hx-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--md-default-fg-color) 24%, transparent);
+}
+
+.hx-dock-title {
+  position: relative;
+  isolation: isolate;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.hx-dock-title::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.12em;
+  left: 0;
+  z-index: -1;
+  height: 0.28em;
+  border-radius: 3px;
+  background: var(--hx-hl);
+  content: "";
+}
+
+.hx-dock-close {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1.6px solid color-mix(in srgb, var(--md-default-fg-color) 45%, transparent);
+  border-radius: 50%;
+  background: none;
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hx-dock-close:hover {
+  background: color-mix(in srgb, var(--hx-pop) 30%, transparent);
+  transform: rotate(90deg);
+}
+
+.hx-dock-home {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+  padding: 0.45rem 0.75rem;
+  border: 1.6px solid color-mix(in srgb, var(--md-default-fg-color) 55%, transparent);
+  border-radius: 10px;
+  color: var(--md-default-fg-color) !important;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hx-dock-home:hover {
+  background: color-mix(in srgb, var(--hx-pop) 28%, transparent);
+  transform: translateX(-2px);
+}
+
+.hx-dock-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hx-dock-item + .hx-dock-item {
+  margin-top: 0.28rem;
+}
+
+.hx-dock-link {
+  display: block;
+  padding: 0.42rem 0.75rem;
+  border-radius: 8px;
+  color: var(--md-default-fg-color) !important;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.hx-dock-link:hover {
+  background: color-mix(in srgb, var(--md-default-fg-color) 8%, transparent);
+  transform: translateX(3px);
+}
+
+.hx-dock-item.is-active .hx-dock-link {
+  background: color-mix(in srgb, var(--hx-pop) 32%, transparent);
+}
+
+@media (max-width: 720px) {
+  .hx-dock-tab {
+    top: auto;
+    bottom: 1.4rem;
+    transform: none;
+  }
+}
+
+/* ========= Self-talking 手绘风密码锁 ========= */
+.hx-page-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hx-relock-btn {
+  padding: 0.2rem 0.72rem 0.24rem;
+  border: 1.6px solid color-mix(in srgb, var(--md-default-fg-color) 50%, transparent);
+  border-radius: 6px;
+  background: none;
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.hx-relock-btn:hover {
+  border-color: var(--md-default-fg-color);
+  background: color-mix(in srgb, var(--hx-pop) 28%, transparent);
+}
+
+.hx-lock {
+  display: grid;
+  place-items: center;
+  min-height: 46vh;
+  padding: 2rem 0;
+  font-family: var(--hx-font-ui) !important;
+}
+
+.hx-lock-card {
+  width: min(100%, 360px);
+  padding: 2rem 1.6rem 1.7rem;
+  border: 2px solid color-mix(in srgb, var(--md-default-fg-color) 68%, transparent);
+  border-radius: 16px;
+  background: var(--md-default-bg-color);
+  text-align: center;
+}
+
+.hx-lock-card.is-shake {
+  animation: hx-lock-shake 0.38s ease;
+}
+
+@keyframes hx-lock-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.hx-lock-svg {
+  display: block;
+  margin: 0 auto 0.65rem;
+}
+
+.hx-lock-ln {
+  fill: none;
+  stroke: var(--md-default-fg-color);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hx-lock-body {
+  fill: color-mix(in srgb, var(--hx-pop) 85%, transparent);
+}
+
+.hx-lock-dot {
+  fill: var(--md-default-fg-color);
+}
+
+.md-typeset .hx-lock-title {
+  margin: 0 0 0.25rem;
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.md-typeset .hx-lock-sub {
+  margin: 0 0 1.25rem;
+  color: var(--md-default-fg-color--light);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.98rem;
+}
+
+.hx-lock-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hx-lock-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.42rem 0.72rem;
+  border: 1.8px solid color-mix(in srgb, var(--md-default-fg-color) 55%, transparent);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.hx-lock-input:focus {
+  border-color: var(--md-default-fg-color);
+  background: color-mix(in srgb, var(--md-default-fg-color) 4%, transparent);
+}
+
+.hx-lock-btn {
+  padding: 0.42rem 0.95rem;
+  border: 1.8px solid var(--md-default-fg-color);
+  border-radius: 8px;
+  background: var(--hx-pop);
+  color: #1B1B1B;
+  font-family: var(--hx-font-ui) !important;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.hx-lock-btn:hover {
+  transform: translateY(-1px);
+}
+
+.hx-lock-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.md-typeset .hx-lock-err {
+  min-height: 1.3em;
+  margin: 0.6rem 0 0;
+  color: #d9534f;
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.92rem;
+}
+
+/* ========= Self-talking 手绘风日记时间轴 ========= */
+.hx-diary {
+  margin-top: 0.2rem;
+}
+
+.hx-diary-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--md-default-fg-color) 24%, transparent);
+}
+
+.hx-diary-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.md-typeset .hx-diary-title {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.md-typeset .hx-diary-title::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.08em;
+  left: 0;
+  z-index: -1;
+  height: 0.24em;
+  border-radius: 3px;
+  background: var(--hx-hl);
+  content: "";
+}
+
+.hx-diary-count {
+  color: var(--md-default-fg-color--light);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.95rem;
+}
+
+.hx-diary-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hx-diary-search {
+  width: min(210px, 48vw);
+  padding: 0.3rem 0.7rem;
+  border: 1.6px solid color-mix(in srgb, var(--md-default-fg-color) 42%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.hx-diary-search:focus {
+  border-color: var(--md-default-fg-color);
+  background: color-mix(in srgb, var(--md-default-fg-color) 4%, transparent);
+}
+
+.hx-diary-write-btn {
+  padding: 0.28rem 0.85rem 0.32rem;
+  border: 1.6px solid var(--md-default-fg-color);
+  border-radius: 999px;
+  background: var(--hx-pop);
+  color: #1B1B1B;
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.hx-diary-write-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* 心情筛选条 */
+.hx-diary-moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.hx-mood-pill,
+.hx-mood-chip {
+  padding: 0.16rem 0.68rem 0.2rem;
+  border: 1.5px solid color-mix(in srgb, var(--md-default-fg-color) 32%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.hx-mood-pill:hover,
+.hx-mood-chip:hover {
+  border-color: var(--md-default-fg-color);
+  transform: translateY(-1px);
+}
+
+.hx-mood-pill.is-active,
+.hx-mood-chip.is-active {
+  border-color: var(--md-default-fg-color);
+  background: var(--hx-hl);
+}
+
+/* 写日记草稿箱 */
+.hx-diary-composer {
+  margin-bottom: 1.5rem;
+  padding: 1.05rem 1.15rem;
+  border: 1.8px solid color-mix(in srgb, var(--md-default-fg-color) 55%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--md-default-fg-color) 3%, var(--md-default-bg-color));
+}
+
+.hx-comp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.hx-comp-date {
+  padding: 0.22rem 0.55rem;
+  border: 1.5px solid color-mix(in srgb, var(--md-default-fg-color) 42%, transparent);
+  border-radius: 8px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.92rem;
+}
+
+.hx-comp-moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.hx-comp-text {
+  width: 100%;
+  min-height: 7.5rem;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid color-mix(in srgb, var(--md-default-fg-color) 32%, transparent);
+  border-radius: 10px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  resize: vertical;
+  outline: none;
+}
+
+.hx-comp-text:focus {
+  border-color: var(--md-default-fg-color);
+}
+
+.hx-comp-sync[hidden] {
+  display: none;
+}
+
+.hx-comp-sync {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  padding: 0.6rem 0.7rem;
+  border: 1.4px dashed color-mix(in srgb, var(--md-default-fg-color) 35%, transparent);
+  border-radius: 10px;
+}
+
+.hx-comp-sync-in {
+  flex: 1 1 170px;
+  min-width: 0;
+  padding: 0.28rem 0.6rem;
+  border: 1.5px solid color-mix(in srgb, var(--md-default-fg-color) 40%, transparent);
+  border-radius: 8px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.hx-comp-sync-in:focus {
+  border-color: var(--md-default-fg-color);
+}
+
+.hx-comp-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.hx-comp-hint {
+  color: var(--md-default-fg-color--light);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.86rem;
+}
+
+.hx-comp-btns {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.hx-comp-btn {
+  padding: 0.28rem 0.82rem 0.32rem;
+  border: 1.6px solid color-mix(in srgb, var(--md-default-fg-color) 55%, transparent);
+  border-radius: 8px;
+  background: none;
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.hx-comp-btn:hover {
+  background: color-mix(in srgb, var(--md-default-fg-color) 7%, transparent);
+  transform: translateY(-1px);
+}
+
+.hx-comp-btn--primary {
+  border-color: var(--md-default-fg-color);
+  background: var(--hx-pop);
+  color: #1B1B1B;
+}
+
+.hx-comp-btn--primary:hover {
+  background: var(--hx-pop);
+}
+
+/* 时间轴与日记卡片 */
+.hx-diary-timeline {
+  position: relative;
+  padding-left: 1.55rem;
+}
+
+.hx-diary-timeline::before {
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 0.42rem;
+  border-left: 2px dashed color-mix(in srgb, var(--md-default-fg-color) 28%, transparent);
+  content: "";
+}
+
+.hx-diary-card {
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding: 0.95rem 1.15rem 1rem;
+  border: 1.6px solid color-mix(in srgb, var(--md-default-fg-color) 22%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--md-default-fg-color) 2%, var(--md-default-bg-color));
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hx-diary-card:hover {
+  border-color: color-mix(in srgb, var(--md-default-fg-color) 48%, transparent);
+}
+
+.hx-diary-card::before {
+  position: absolute;
+  top: 1.2rem;
+  left: -1.46rem;
+  width: 0.68rem;
+  height: 0.68rem;
+  border: 2px solid var(--md-default-fg-color);
+  border-radius: 50%;
+  background: var(--hx-pop);
+  content: "";
+}
+
+.hx-diary-card.is-draft {
+  border-style: dashed;
+}
+
+.hx-diary-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.hx-diary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--hx-font-ui) !important;
+}
+
+.hx-diary-date {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.hx-diary-day {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.95rem;
+}
+
+.hx-diary-mood {
+  padding: 0.06rem 0.55rem 0.1rem;
+  border-radius: 999px;
+  background: var(--hx-hl);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.hx-diary-badge {
+  padding: 0.04rem 0.48rem 0.08rem;
+  border: 1.4px dashed color-mix(in srgb, var(--md-default-fg-color) 50%, transparent);
+  border-radius: 999px;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hx-draft-tools {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.hx-mini-btn {
+  padding: 0.1rem 0.52rem 0.14rem;
+  border: 1.4px solid color-mix(in srgb, var(--md-default-fg-color) 38%, transparent);
+  border-radius: 6px;
+  background: none;
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hx-mini-btn:hover {
+  border-color: var(--md-default-fg-color);
+  background: color-mix(in srgb, var(--hx-pop) 24%, transparent);
+}
+
+.hx-mini-btn--del:hover {
+  border-color: #d9534f;
+  color: #d9534f;
+  background: rgba(217, 83, 79, 0.1);
+}
+
+.hx-diary-body > :first-child {
+  margin-top: 0;
+}
+
+.hx-diary-body > :last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset .hx-diary-empty {
+  color: var(--md-default-fg-color--light);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 1.05rem;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+/* ========= 小栏目手绘风词云 ========= */
+.hx-cloud-wrap {
+  margin-top: 2rem;
+  padding: 1.4rem 1.35rem 1.7rem;
+  border: 1.6px dashed color-mix(in srgb, var(--md-default-fg-color) 28%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--md-default-fg-color) 2%, var(--md-default-bg-color));
+}
+
+.hx-cloud-head {
+  margin-bottom: 0.9rem;
+  color: var(--md-default-fg-color--light);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.hx-cloud-board {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem 0.95rem;
+  padding: 0.5rem 0.4rem;
+  line-height: 1.35;
+}
+
+.hx-cloud-word {
+  display: inline-block;
+  padding: 0.06rem 0.42rem 0.1rem;
+  border-radius: 8px;
+  color: var(--md-default-fg-color) !important;
+  font-family: var(--hx-font-ui) !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  opacity: 0.84;
+  transform: rotate(var(--hx-rot, 0deg));
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.2s ease, background 0.2s ease;
+}
+
+.hx-cloud-word.is-top {
+  background: linear-gradient(transparent 62%, var(--hx-hl) 62%);
+  opacity: 1;
+}
+
+.hx-cloud-word:hover,
+.hx-cloud-word:focus-visible {
+  background: var(--hx-hl);
+  opacity: 1;
+  transform: rotate(0deg) scale(1.12);
+}
+
+.hx-cloud-empty {
+  padding: 2.2rem 1rem;
+  text-align: center;
+}
+
+.hx-cloud-svg {
+  display: block;
+  margin: 0 auto 0.55rem;
+  fill: none;
+  stroke: color-mix(in srgb, var(--md-default-fg-color) 52%, transparent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.md-typeset .hx-cloud-empty-title {
+  margin: 0 0 0.25rem;
+  color: var(--md-default-fg-color);
+  font-family: var(--hx-font-ui) !important;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.md-typeset .hx-cloud-empty-sub {
+  margin: 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.88rem;
+}

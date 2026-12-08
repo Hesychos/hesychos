@@ -1,0 +1,344 @@
+{% extends "main.html" %}
+
+{% block container %}
+  <div class="md-content md-content--home" data-md-component="content">
+    <div id="__skip" class="hx-home" data-hx-home data-state="cover" tabindex="-1">
+      <script>if(location.hash==="#room"){var h=document.currentScript.parentElement;h.dataset.state="room";h.dataset.ready="1";h.dataset.instant="1";}</script>
+
+      <!-- 极简浮动顶栏（封面仅显示深浅切换，进屋后左上角出现 Hesychos 可回看敲门） -->
+      <div class="hx-topbar">
+        <button class="hx-brand" type="button" data-hx-replay aria-label="回到门外重新敲门">Hesychos</button>
+        <button class="hx-theme-btn" type="button" data-hx-theme aria-label="切换深浅模式">☾ / ☀</button>
+      </div>
+
+      <!-- ===== 第一屏：封面小屋（无导航栏） ===== -->
+      <section class="hx-cover" data-hx-cover aria-labelledby="home-title">
+        <div class="hx-stage play" data-hx-stage>
+          <div class="hx-art" data-hx-art>
+            <svg viewBox="0 0 400 400" role="img" aria-label="一间房门紧闭的小屋">
+              <defs>
+                <filter id="hx-rough" x="-5%" y="-5%" width="110%" height="110%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+                  <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+                </filter>
+              </defs>
+              <g filter="url(#hx-rough)">
+                <path class="ln thin" d="M30 346 C120 349 280 343 372 347"/>
+                <path class="ln" d="M24 342 C120 345 280 339 376 343"/>
+                <g class="house">
+                  <path class="fillsoft hx-wall" d="M90 200 L90 342 L310 342 L310 200 Z" stroke="none"/>
+                  <path class="ln" d="M92 200 C91 250 93 300 90 342 M92 202 C150 200 250 203 308 200 M308 200 C310 250 307 300 310 342"/>
+                  <path class="ln thin" d="M96 205 C95 255 97 300 95 340"/>
+                  <path class="ln" d="M64 206 C110 160 160 112 200 78 C245 114 292 160 336 206"/>
+                  <path class="ln thin" d="M70 214 C112 170 160 122 200 90 C240 124 288 168 330 214"/>
+                  <path class="ln" d="M262 128 L262 80 L292 80 L292 152"/>
+                  <path class="fillpop" d="M150 252 L150 342 L232 342 L232 252 Q191 228 150 252Z" stroke="none"/>
+                  <path class="ln" d="M150 342 C149 310 151 280 150 254 C170 232 214 230 232 252 C233 280 231 312 232 342"/>
+                  <path class="ln thin" d="M162 342 L162 262 M220 342 L220 262"/>
+                  <circle class="ln" cx="218" cy="300" r="5"/>
+                  <path class="ln" d="M258 232 L258 268 L290 268 L290 232 Z M274 232 L274 268 M258 250 L290 250"/>
+                  <path class="ln" d="M142 342 L240 342"/>
+                </g>
+                <path class="ln" d="M338 342 C342 330 348 330 350 342 M350 342 C352 322 360 322 362 342"/>
+                <g class="cat" transform="translate(21.7 119.7) scale(.65)">
+                  <path class="ln tail" d="M84 338 C108 342 114 318 104 310"/>
+                  <path class="ln fillbg" d="M40 342 C35 312 44 290 62 288 C80 290 89 312 85 342 Z"/>
+                  <path class="ln fillbg" d="M46 268 L45 247 L57 256 C61 255 65 255 69 256 L81 247 L80 268 C82 284 44 284 46 268 Z"/>
+                  <path class="ln thin" d="M50 256 L51 262 M76 256 L75 262"/>
+                  <path class="ln thin" d="M62 290 C60 304 61 320 62 334"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="hx-txt">
+            <h1 id="home-title" class="hx-knock">
+              <span class="hx-w">ddok</span> <span class="hx-w">ddok</span> <span class="hx-w">ddok,</span>
+              <span class="hx-name">Hesychos!</span>
+            </h1>
+          </div>
+        </div>
+        <p class="hx-hint" aria-hidden="true">click</p>
+        <p class="hx-welcome" data-hx-welcome>Welcome to my little house!</p>
+      </section>
+
+      <!-- ===== 第二屏：室内房间（倒数第二个版本） ===== -->
+      <section class="hx-room" data-hx-room aria-label="Hesychos 的屋里">
+        <div class="hx-scene" data-hx-scene>
+          <svg viewBox="0 0 900 650" role="img" aria-label="小屋里：一个人躺在沙发上，四周是书柜、音箱、书桌、茶几和垃圾桶">
+            <defs>
+              <filter id="hx-room-rough" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="4"/>
+              </filter>
+              <clipPath id="hx-win-clip">
+                <path d="M85 130 L148 148 L148 256 L85 262 Z"/>
+              </clipPath>
+              <linearGradient id="hx-lamp-halo" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFD23F" stop-opacity="0.22"/>
+                <stop offset="65%" stop-color="#FFD23F" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#FFD23F" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g filter="url(#hx-room-rough)">
+
+              <!-- ===== 房间壳子：一点透视（消失点 450,230） ===== -->
+              <path class="fs hx-wall" d="M235 125 L665 125 L665 425 L235 425 Z"/>
+              <path class="ln" d="M20 20 C300 22 600 18 880 20 C879 220 881 420 880 620 C600 622 300 618 20 620 C21 420 19 220 20 20"/>
+              <path class="ln" d="M235 125 C380 126 520 124 665 125 C666 225 664 325 665 425 C520 426 380 424 235 425 C236 325 234 225 235 125"/>
+              <path class="ln" d="M22 22 L235 125 M878 22 L665 125 M22 618 L235 425 M878 618 L665 425"/>
+              <path class="ln" d="M12 620 L888 620 L888 636 L12 636 Z"/>
+              <path class="ln thin" d="M30 628 H870"/>
+              <!-- 地板缝 -->
+              <path class="ln faint" d="M100 620 L275 425 M200 620 L325 425 M300 620 L375 425 M400 620 L425 425 M500 620 L475 425 M600 620 L525 425 M700 620 L575 425 M800 620 L625 425 M81 565 L819 565 M152 500 L748 500 M198 458 L702 458"/>
+
+              <!-- 地板震碎裂纹（点击茶几触发） -->
+              <g class="hx-cracks" aria-hidden="true">
+                <!-- 左桌腿放射裂纹 -->
+                <path class="ln hx-crack-main" d="M342 572 L318 584 L286 576 L248 594 L214 586"/>
+                <path class="ln hx-crack-main" d="M342 572 L364 588 L402 580 L438 604 L462 618"/>
+                <path class="ln hx-crack-main" d="M342 572 L326 550 L294 542 L268 524"/>
+                <path class="ln thin hx-crack-sub" d="M318 584 L310 608 L292 618 M364 588 L354 612 M286 576 L276 558 M402 580 L418 564"/>
+                <!-- 右桌腿放射裂纹 -->
+                <path class="ln hx-crack-main" d="M558 572 L584 586 L618 578 L658 598 L698 590"/>
+                <path class="ln hx-crack-main" d="M558 572 L532 590 L496 582 L462 602"/>
+                <path class="ln hx-crack-main" d="M558 572 L574 548 L606 538 L634 522"/>
+                <path class="ln thin hx-crack-sub" d="M584 586 L594 612 L612 618 M532 590 L542 614 M618 578 L630 558 M496 582 L482 562"/>
+                <!-- 飞起的小碎屑 -->
+                <path class="ln thin hx-debris" d="M302 564 l6 -4 l3 5 Z M448 588 l7 -3 l-2 7 Z M602 560 l-6 -4 l3 6 Z M516 604 l5 -5 l4 4 Z"/>
+              </g>
+
+              <!-- 左墙小窗：点击切换月亮 / 太阳（太阳和月亮均裁切在窗框与窗格线条之下） -->
+              <g class="hx-window" data-hx-window role="button" tabindex="0" aria-label="点击窗户切换月亮和太阳">
+                <path class="fb" d="M84 128 L149 146 L149 258 L84 264 Z" stroke="none"/>
+                <g clip-path="url(#hx-win-clip)">
+                  <g class="hx-win-moon">
+                    <path class="fp" d="M100 156 a12 12 0 1 0 14 16 a10 10 0 1 1 -14 -16 Z"/>
+                    <path class="ln thin" d="M134 222 l0 6 M131 225 l6 0 M96 236 l0 4 M94 238 l4 0"/>
+                  </g>
+                  <g class="hx-win-sun">
+                    <circle class="fp" cx="102" cy="166" r="8"/>
+                    <path class="ln thin" d="M102 154 v-3.5 M102 178 v3.5 M90 166 h-3.5 M114 166 h3.5 M93.5 157.5 l-2.5 -2.5 M110.5 174.5 l2.5 2.5 M110.5 157.5 l2.5 -2.5 M93.5 174.5 l-2.5 2.5" style="stroke:var(--hx-pop);opacity:0.95"/>
+                    <path class="ln thin" d="M123 236 q3 -6 9 -4 q4 -4 8 1 q4 1 3 5 H122 q-3 -1 1 -2 Z" style="opacity:0.75"/>
+                  </g>
+                </g>
+                <path class="ln thin" d="M117 137 L117 261 M84 196 L149 202"/>
+                <path class="ln" d="M84 128 L149 146 L149 258 L84 264 Z"/>
+              </g>
+
+              <!-- 后墙：小画（门口那间小屋，点击会抖动）+ 挂钟 -->
+              <g class="hx-frame" data-hx-frame transform="translate(100 0)" role="button" tabindex="0" aria-label="点击小屋相框">
+                <g class="hx-frame-body">
+                  <path class="ln fb" d="M174 140 L214 140 L214 178 L174 178 Z"/>
+                  <path class="ln thin" d="M180 160 L194 147 L208 160 M182 160 V173 H206 V160"/>
+                  <path class="fp" d="M191 173 V165 H197 V173 Z"/>
+                </g>
+              </g>
+              <g class="hx-clock" data-hx-clock role="button" tabindex="0" aria-label="点击钟表转动指针">
+                <circle class="ln fb" cx="610" cy="160" r="15"/>
+                <path class="ln thin hx-clock-min" d="M610 160 V149"/>
+                <path class="ln thin hx-clock-hour" d="M610 160 L617 164"/>
+                <circle class="dot" cx="610" cy="160" r="1.6"/>
+              </g>
+
+              <!-- 吊灯：点击开关灯光（光束仅向下照） -->
+              <g class="lamp hx-lamp" data-hx-lamp role="button" tabindex="0" aria-label="点击吊灯开关灯光">
+                <rect x="414" y="96" width="72" height="62" fill="transparent" stroke="none"/>
+                <polygon class="hx-lamp-halo" points="433,132 467,132 548,268 352,268" fill="url(#hx-lamp-halo)" stroke="none"/>
+                <path class="ln thin" d="M450 84 V110"/>
+                <path class="ln fb" d="M432 132 L441 110 L459 110 L468 132 Z"/>
+                <path class="ln fp hx-lamp-bulb" d="M441 132 Q450 146 459 132 Z"/>
+                <path class="ln thin hx-lamp-rays" d="M424 140 l-6 4 M476 140 l6 4"/>
+              </g>
+
+              <g transform="translate(450 430) scale(1.2) translate(-300 -430)">
+                <!-- ===== 书柜（靠后墙）→ Reading ===== -->
+                <a class="hot" href="reading/" data-t="Reading" data-s="书柜 · 读过的书" aria-label="书柜：Reading">
+                  <g>
+                    <path class="ln fb" d="M198 200 L402 200 L402 429 L198 429 Z"/>
+                    <path class="ln thin" d="M205 207 L395 207 L395 429 M205 207 L205 429"/>
+                    <path class="ln" d="M205 245 H395 M205 290 H395 M205 335 H395 M205 380 H395"/>
+                    <!-- 第一层 -->
+                    <path class="ln thin" d="M208 245 V215 H218 V245 M219 245 V211 H227 V245 M240 245 V212 H249 V245 M250 245 V216 H260 V245 M262 245 L270 214 L278 216 L270 245 M300 245 V238 H332 V245 M303 238 V231 H329 V238 M306 231 V225 H326 V231 M340 245 V213 H349 V245 M350 245 V216 H361 V245 M362 245 V211 H370 V245 M371 245 V218 H381 V245 M382 245 V214 H392 V245"/>
+                    <path class="ln thin fp" d="M228 245 V217 H239 V245 Z"/>
+                    <!-- 第二层 -->
+                    <path class="ln thin" d="M208 290 V256 H217 V290 M218 290 V259 H230 V290 M231 290 V254 H239 V290 M240 290 V260 H251 V290 M252 290 V257 H261 V290 M330 290 V258 H340 V290 M341 290 V255 H349 V290 M350 290 L360 260 L368 262 L359 290 M372 290 V257 H382 V290 M383 290 V261 H392 V290"/>
+                    <circle class="ln thin" cx="293" cy="270" r="13"/>
+                    <path class="ln thin" d="M281 266 Q293 272 305 266 M293 283 V290 M285 290 H301"/>
+                    <!-- 第三层 -->
+                    <path class="ln thin" d="M208 335 V300 H218 V335 M219 335 V303 H230 V335 M380 335 V302 H391 V335"/>
+                  </g>
+                </a>
+
+                <!-- ===== 沙发 + 小人 ===== -->
+                <g>
+                  <path class="ln fb" d="M222 394 L220 336 Q220 325 232 325 L368 325 Q380 325 380 336 L378 394 Z"/>
+                  <path class="ln thin" d="M300 328 V392"/>
+                  <path class="ln fb" d="M214 392 L386 392 L393 410 L207 410 Z"/>
+                  <path class="ln fb" d="M207 410 L393 410 L393 458 L207 458 Z"/>
+                  <path class="ln thin" d="M300 412 V456 M212 448 H388"/>
+                  <path class="ln" d="M214 458 V470 M386 458 V470"/>
+
+                  <!-- 小人：躺着，头枕在左扶手（两手两脚清晰自然） -->
+                  <path class="ln fb" d="M240 356 L296 382 L292 398 L234 372 Z"/>
+                  <path class="ln fb" d="M294 380 L312 386 L308 400 L292 398 Z"/>
+                  <!-- 两条腿：一前一后自然屈起放在沙发上 -->
+                  <path class="ln" d="M310 388 L334 356 L352 392 L360 392"/>
+                  <path class="ln" d="M308 396 L340 368 L360 395 L366 395"/>
+                  <!-- 两条手臂：一只搭在肚子上，一只自然垂在沙发面 -->
+                  <path class="ln" d="M252 364 L274 380 L290 378"/>
+                  <path class="ln" d="M242 368 L252 392 L272 393"/>
+                </g>
+                <!-- 扶手（压在小人前面的一侧） -->
+                <path class="ln fb" d="M204 374 L218 352 Q228 346 236 356 L232 380 Z"/>
+                <path class="ln fb" d="M200 458 L200 384 Q200 370 216 370 Q232 370 232 384 L232 458 Z"/>
+                <path class="ln fb" d="M396 374 L382 352 Q372 346 364 356 L368 380 Z"/>
+                <path class="ln fb" d="M368 458 L368 384 Q368 370 384 370 Q400 370 400 384 L400 458 Z"/>
+                <!-- 枕着左扶手的头（顺着躺姿微仰倾斜，点击会睁眼冒问号再睡回去） -->
+                <g class="hx-sleeper" data-hx-sleeper role="button" tabindex="0" aria-label="点击沙发上的小人">
+                  <rect x="214" y="334" width="154" height="68" fill="transparent" stroke="none"/>
+                  <g transform="rotate(-32 231 354)">
+                    <circle class="ln fb" cx="231" cy="354" r="13.5"/>
+                    <g class="hx-face-sleep">
+                      <path class="ln thin" d="M223 353 q3 3 6 0 M233 353 q3 3 6 0" style="opacity:1"/>
+                      <path class="ln thin" d="M229 361 q2 1.5 4 0" style="opacity:1"/>
+                    </g>
+                    <g class="hx-face-awake">
+                      <circle class="dot" cx="226" cy="353" r="1.9"/>
+                      <circle class="dot" cx="236" cy="353" r="1.9"/>
+                      <circle class="ln thin" cx="231" cy="360.5" r="2" style="opacity:1"/>
+                    </g>
+                  </g>
+                  <text class="hx-sleeper-q" x="228" y="326" font-size="26">?</text>
+                  <g class="zz">
+                    <text x="246" y="318" font-size="16">z</text>
+                    <text x="258" y="304" font-size="20">z</text>
+                    <text x="272" y="288" font-size="24">Z</text>
+                  </g>
+                </g>
+              </g>
+
+              <!-- ===== 左墙：大音箱 → Art ===== -->
+              <a class="hot" href="art/" data-t="Art" data-s="大音箱 · 声音与画" aria-label="音箱：Art">
+                <g>
+                  <path class="ln fb" d="M128 275 L203 275 L245 267 L183 267 Z"/>
+                  <path class="ln fb" d="M203 275 L245 267 L245 472 L203 522 Z"/>
+                  <path class="ln fb" d="M128 275 L203 275 L203 522 L128 522 Z"/>
+                  <path class="ln thin" d="M128 508 H203"/>
+                  <circle class="ln" cx="165" cy="304" r="9"/><circle class="dot" cx="165" cy="304" r="2.5"/>
+                  <circle class="ln" cx="165" cy="358" r="20"/><circle class="ln thin" cx="165" cy="358" r="8"/>
+                  <circle class="ln" cx="165" cy="446" r="31"/><circle class="ln thin" cx="165" cy="446" r="18"/><circle class="dot" cx="165" cy="446" r="4"/>
+                </g>
+              </a>
+              <g>
+                <path class="note ln fp" d="M222 246 V224 L238 220 V240 M222 246 a5 4 0 1 1 -1 -1 M238 240 a5 4 0 1 1 -1 -1"/>
+                <path class="note ln fp" d="M196 252 V234 M196 252 a5 4 0 1 1 -1 -1 M196 234 q8 2 8 9"/>
+              </g>
+
+              <!-- ===== 右墙：书桌 ===== -->
+              <g>
+                <path class="ln" d="M640 377 V448 M702 422 V518 M768 422 V518"/>
+                <path class="ln fb" d="M651 382 L693 413 L693 430 L651 397 Z"/>
+                <circle class="dot" cx="672" cy="404" r="2.5"/>
+                <path class="ln fb" d="M640 370 L691 370 L768 415 L702 415 Z"/>
+                <path class="ln fb" d="M640 370 L702 415 L702 422 L640 377 Z"/>
+                <path class="ln fb" d="M702 415 L768 415 L768 422 L702 422 Z"/>
+              </g>
+              <!-- 电脑 → AI -->
+              <a class="hot" href="ai/" data-t="AI" data-s="电脑 · 和机器聊天" aria-label="电脑：AI">
+                <g>
+                  <path class="ln fb" d="M667 375 L685 375 L713 392 L694 392 Z"/>
+                  <path class="ln thin" d="M674 379 L688 379 M680 384 L697 384 M686 388 L704 388"/>
+                  <path class="ln fs" d="M685 375 L689 334 L717 347 L713 392 Z"/>
+                  <path class="ln thin" d="M693 346 L705 352 M693 354 L708 361 M693 362 L701 366"/>
+                  <path class="fp" d="M695 371 l7 4 v3 l-7 -4 Z"/>
+                </g>
+              </a>
+              <!-- 摊开的书 → Study -->
+              <a class="hot" href="study/" data-t="Study" data-s="摊开的书 · 学习笔记" aria-label="书本：Study">
+                <g>
+                  <path class="ln fb" d="M691 398 Q698 394 705 397 L724 410 Q716 407 709 410 Z"/>
+                  <path class="ln fb" d="M705 397 Q712 394 718 398 L738 410 Q731 407 724 410 Z"/>
+                  <path class="ln thin" d="M697 401 L708 401 M701 405 L712 405 M711 401 L721 401 M716 405 L727 405"/>
+                </g>
+              </a>
+
+              <g transform="translate(450 430) scale(1.2) translate(-300 -430)">
+                <!-- ===== 地毯 + 茶几 ===== -->
+                <ellipse class="ln thin" cx="300" cy="532" rx="190" ry="40"/>
+                <ellipse class="ln faint" cx="300" cy="532" rx="172" ry="32"/>
+                <g class="hx-table" data-hx-table role="button" tabindex="0" aria-label="点击茶几">
+                  <path class="ln" d="M216 476 V518 M384 476 V518"/>
+                  <path class="ln fb" d="M211 452 L389 452 L398 476 L202 476 Z"/>
+                  <path class="ln fb" d="M202 476 L398 476 L398 485 L202 485 Z"/>
+                  <path class="ln" d="M208 485 V548 M392 485 V548"/>
+                  <path class="ln thin" d="M208 526 H392"/>
+                </g>
+                <!-- 水晶球 → Inspiration -->
+                <a class="hot" href="inspiration/" data-t="Inspiration" data-s="水晶球 · 灵光一闪" aria-label="水晶球：Inspiration">
+                  <g>
+                    <circle class="fp orb" cx="240" cy="442" r="18"/>
+                    <circle class="ln" cx="240" cy="442" r="18"/>
+                    <path class="ln fb" d="M226 470 L254 470 L250 458 L230 458 Z"/>
+                    <path class="ln thin" d="M230 436 Q232 429 239 427" style="stroke:var(--hx-bg);opacity:.9"/>
+                    <path class="spark fp" d="M214 424 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 Z"/>
+                    <path class="spark fp" d="M264 432 l1.5 -4 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 Z"/>
+                  </g>
+                </a>
+                <!-- 电视 → Media -->
+                <a class="hot" href="media/" data-t="Media" data-s="电视机 · 看过的影音" aria-label="电视：Media">
+                  <g>
+                    <path class="ln" d="M332 412 L350 400 M332 412 L362 408"/>
+                    <circle class="ln fb" cx="351" cy="399" r="2.5"/><circle class="ln fb" cx="364" cy="408" r="2.5"/>
+                    <path class="ln fb" d="M296 412 Q292 412 292 418 L292 462 Q292 467 298 467 L348 467 Q353 467 353 462 L353 418 Q353 412 348 412 Z"/>
+                    <path class="ln fs" d="M299 420 Q299 418 302 418 L333 418 Q337 418 337 421 L337 457 Q337 460 333 460 L302 460 Q299 460 299 457 Z"/>
+                    <g class="screen-w"><path class="ln thin" d="M304 430 q4 -4 8 0 t8 0 t8 0 M304 442 q4 -4 8 0 t8 0 t8 0" style="opacity:.8"/></g>
+                    <circle class="ln thin" cx="345" cy="427" r="3"/><circle class="ln thin" cx="345" cy="439" r="3"/>
+                    <path class="ln thin" d="M342 450 H348 M342 455 H348"/>
+                    <path class="ln" d="M300 467 V472 M345 467 V472"/>
+                  </g>
+                </a>
+              </g>
+
+              <!-- ===== 垃圾桶（茶几右侧）→ Self-talking ===== -->
+              <g transform="translate(197 0)">
+                <a class="hot" href="self-talking/" data-t="Self-talking" data-s="垃圾桶 · 碎碎念都扔这儿" aria-label="垃圾桶：Self-talking">
+                  <g>
+                    <path class="ln fb" d="M410 480 L416 550 L442 550 L448 480"/>
+                    <ellipse class="ln fb" cx="429" cy="480" rx="19" ry="5"/>
+                    <path class="ln thin" d="M420 488 L423 546 M429 488 V547 M438 488 L435 546"/>
+                    <path class="ln thin" d="M462 560 c-4 -5 2 -10 7 -8 c5 -2 9 4 6 8 c1 4 -6 7 -9 4 c-3 1 -6 -1 -4 -4"/>
+                  </g>
+                </a>
+              </g>
+
+              <!-- ===== 前景小物：猫（来自门口，点击会叫）+ 小花 ===== -->
+              <g class="hx-cat" data-hx-cat transform="translate(176 400) scale(.55)" role="button" tabindex="0" aria-label="点击小猫">
+                <g class="hx-cat-body">
+                  <rect x="28" y="240" width="90" height="108" fill="transparent" stroke="none"/>
+                  <path class="ln hx-cat-tail" d="M84 338 C108 342 114 318 104 310"/>
+                  <path class="ln fb" d="M40 342 C35 312 44 290 62 288 C80 290 89 312 85 342 Z"/>
+                  <path class="ln fb" d="M46 268 L45 247 L57 256 C61 255 65 255 69 256 L81 247 L80 268 C82 284 44 284 46 268 Z"/>
+                  <path class="ln thin" d="M50 256 L51 262 M76 256 L75 262"/>
+                  <path class="ln thin" d="M62 290 C60 304 61 320 62 334"/>
+                </g>
+              </g>
+              <g class="hx-flower" data-hx-flower transform="translate(36 0)" role="button" tabindex="0" aria-label="点击花朵盆栽">
+                <rect x="48" y="532" width="66" height="86" fill="transparent" stroke="none"/>
+                <g class="hx-flower-stem">
+                  <path class="ln" d="M70 590 C68 562 80 544 98 540"/>
+                  <path class="ln thin" d="M72 570 c-10 -2 -16 -8 -16 -14 c8 0 14 6 16 14"/>
+                  <path class="ln fb" d="M98 540 c-2 -8 6 -10 8 -4 c6 -4 10 4 4 6 c6 4 0 10 -4 6 c0 6 -8 6 -8 0 c-6 2 -8 -6 0 -8 Z"/>
+                  <circle class="fp" cx="102" cy="542" r="3"/>
+                </g>
+                <path class="ln fb" d="M54 590 L86 590 L82 608 L58 608 Z"/>
+              </g>
+            </g>
+          </svg>
+          <div class="hx-tip" data-hx-tip></div>
+        </div>
+        <p class="hx-cap">Shh! <b>Just have a look around.</b></p>
+      </section>
+
+    </div>
+  </div>
+{% endblock %}

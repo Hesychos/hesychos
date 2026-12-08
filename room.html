@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hesychos · 屋里</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#191917;--ink:#EDEDE6;--pop:#FFD23F;--soft:#2A2A27}
+body.t-light{--bg:#F1F1EC;--ink:#1B1B1B;--soft:#E3E3DC}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Gaegu","Comic Sans MS","Segoe Print",cursive;
+  min-height:100svh;display:flex;flex-direction:column;transition:background .3s,color .3s}
+
+/* 顶栏 */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw}
+.brand{font-size:28px;font-weight:700;color:inherit;text-decoration:none;position:relative;isolation:isolate}
+.brand::after{content:"";position:absolute;left:2%;right:2%;bottom:.12em;height:.28em;background:var(--pop);z-index:-1;border-radius:3px}
+.toggle{background:none;border:2px solid var(--ink);color:var(--ink);border-radius:999px;font:inherit;font-size:18px;padding:2px 14px;cursor:pointer}
+
+/* 场景 */
+main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 3vw 2vh}
+.scene{position:relative;width:min(100%,1200px,calc((100svh - 150px) * 1.385))}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.ln{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke-width:1.5;opacity:.55}
+.faint{stroke-width:1.3;opacity:.22}
+.ln.fb,.fb{fill:var(--bg)}
+.ln.fs,.fs{fill:var(--soft)}
+.ln.fp,.fp{fill:var(--pop)}
+.dot{fill:var(--ink);stroke:none}
+.t-light .wall{display:none}
+
+/* 可点的家具 */
+.hot{cursor:pointer;outline:none}
+.hot>g{transition:transform .25s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.hot:hover>g,.hot:focus-visible>g{transform:translateY(-4px) rotate(-.6deg)}
+.hot:hover .ln,.hot:focus-visible .ln{stroke-width:3.4}
+
+/* 标签 */
+.tip{position:absolute;pointer-events:none;transform:translate(-50%,-130%) scale(.6);opacity:0;
+  background:var(--bg);border:2px solid var(--ink);border-radius:14px 14px 14px 4px;padding:2px 12px 4px;
+  font-size:20px;font-weight:700;white-space:nowrap;transition:opacity .15s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.tip.on{opacity:1;transform:translate(-50%,-130%) scale(1)}
+.tip small{display:block;font-size:15px;font-weight:400;opacity:.7;margin-top:-4px}
+.tip b{background:linear-gradient(transparent 62%,var(--pop) 62%)}
+
+.cap{text-align:center;font-size:clamp(20px,2.4vw,28px);font-weight:700;margin:6px 0 0;opacity:.92}
+.cap b{background:linear-gradient(transparent 62%,var(--pop) 62%);font-weight:700;opacity:1}
+
+/* 小动效 */
+.zz text{fill:var(--ink);font-family:inherit;font-weight:700}
+.zz text{animation:float 3.2s ease-in-out infinite;opacity:0}
+.zz text:nth-child(2){animation-delay:1s}
+.zz text:nth-child(3){animation-delay:2s}
+.note{animation:float 3.6s ease-in-out infinite;opacity:0}
+.note:nth-of-type(2){animation-delay:1.8s}
+@keyframes float{0%{opacity:0;transform:translate(0,6px)}25%{opacity:1}100%{opacity:0;transform:translate(8px,-22px)}}
+.orb{animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{50%{opacity:.6}}
+.spark{animation:twinkle 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.spark:nth-of-type(2){animation-delay:.9s}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1);opacity:1}}
+.screen-w{animation:tv 1.4s steps(2) infinite}
+@keyframes tv{50%{transform:translateY(3px)}}
+.lamp{animation:sway 6s ease-in-out infinite;transform-box:view-box;transform-origin:450px 84px}
+@keyframes sway{0%,100%{transform:rotate(1.5deg)}50%{transform:rotate(-1.5deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.zz text,.note{opacity:1}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./">Hesychos</a>
+  <button class="toggle" id="toggle" type="button">☾ / ☀</button>
+</header>
+
+<main>
+<div class="scene" id="scene">
+<svg viewBox="0 0 900 650" role="img" aria-label="小屋里：一个人躺在沙发上，四周是书柜、音箱、书桌、茶几和垃圾桶">
+<defs>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="4"/>
+  </filter>
+</defs>
+<g filter="url(#rough)">
+
+  <!-- ===== 房间壳子：一点透视（消失点 450,230） ===== -->
+  <path class="fs wall" d="M235 125 L665 125 L665 425 L235 425 Z"/>
+  <path class="ln" d="M20 20 C300 22 600 18 880 20 C879 220 881 420 880 620 C600 622 300 618 20 620 C21 420 19 220 20 20"/>
+  <path class="ln" d="M235 125 C380 126 520 124 665 125 C666 225 664 325 665 425 C520 426 380 424 235 425 C236 325 234 225 235 125"/>
+  <path class="ln" d="M22 22 L235 125 M878 22 L665 125 M22 618 L235 425 M878 618 L665 425"/>
+  <path class="ln" d="M12 620 L888 620 L888 636 L12 636 Z"/>
+  <path class="ln thin" d="M30 628 H870"/>
+  <!-- 地板缝 -->
+  <path class="ln faint" d="M100 620 L275 425 M200 620 L325 425 M300 620 L375 425 M400 620 L425 425 M500 620 L475 425 M600 620 L525 425 M700 620 L575 425 M800 620 L625 425 M81 565 L819 565 M152 500 L748 500 M198 458 L702 458"/>
+
+  <!-- 左墙小窗 + 月亮 -->
+  <path class="ln fb" d="M84 128 L149 146 L149 258 L84 264 Z"/>
+  <path class="fp" d="M100 156 a12 12 0 1 0 14 16 a10 10 0 1 1 -14 -16 Z"/>
+  <path class="ln thin" d="M117 137 L117 261 M84 196 L149 202"/>
+  <path class="ln thin" d="M134 222 l0 6 M131 225 l6 0 M96 236 l0 4 M94 238 l4 0"/>
+
+  <!-- 后墙：小画（门口那间小屋）+ 挂钟 -->
+  <g transform="translate(100 0)">
+    <path class="ln fb" d="M174 140 L214 140 L214 178 L174 178 Z"/>
+    <path class="ln thin" d="M180 160 L194 147 L208 160 M182 160 V173 H206 V160"/>
+    <path class="fp" d="M191 173 V165 H197 V173 Z"/>
+  </g>
+  <circle class="ln fb" cx="610" cy="160" r="15"/>
+  <path class="ln thin" d="M610 160 V150 M610 160 L617 164"/>
+
+  <!-- 吊灯 -->
+  <g class="lamp">
+    <path class="ln thin" d="M450 84 V110"/>
+    <path class="ln fb" d="M432 132 L441 110 L459 110 L468 132 Z"/>
+    <path class="fp" d="M441 132 Q450 146 459 132 Z"/>
+    <path class="ln thin" d="M424 140 l-6 4 M476 140 l6 4"/>
+  </g>
+
+  <g transform="translate(450 430) scale(1.2) translate(-300 -430)">
+  <!-- ===== 书柜（靠后墙）→ Reading ===== -->
+  <a class="hot" href="reading/" data-t="Reading" data-s="书柜 · 读过的书" aria-label="书柜：Reading">
+  <g>
+    <path class="ln fb" d="M198 200 L402 200 L402 429 L198 429 Z"/>
+    <path class="ln thin" d="M205 207 L395 207 L395 429 M205 207 L205 429"/>
+    <path class="ln" d="M205 245 H395 M205 290 H395 M205 335 H395 M205 380 H395"/>
+    <!-- 第一层 -->
+    <path class="ln thin" d="M208 245 V215 H218 V245 M219 245 V211 H227 V245 M240 245 V212 H249 V245 M250 245 V216 H260 V245 M262 245 L270 214 L278 216 L270 245 M300 245 V238 H332 V245 M303 238 V231 H329 V238 M306 231 V225 H326 V231 M340 245 V213 H349 V245 M350 245 V216 H361 V245 M362 245 V211 H370 V245 M371 245 V218 H381 V245 M382 245 V214 H392 V245"/>
+    <path class="ln thin fp" d="M228 245 V217 H239 V245 Z"/>
+    <!-- 第二层 -->
+    <path class="ln thin" d="M208 290 V256 H217 V290 M218 290 V259 H230 V290 M231 290 V254 H239 V290 M240 290 V260 H251 V290 M252 290 V257 H261 V290 M330 290 V258 H340 V290 M341 290 V255 H349 V290 M350 290 L360 260 L368 262 L359 290 M372 290 V257 H382 V290 M383 290 V261 H392 V290"/>
+    <circle class="ln thin" cx="293" cy="270" r="13"/>
+    <path class="ln thin" d="M281 266 Q293 272 305 266 M293 283 V290 M285 290 H301"/>
+    <!-- 第三层 -->
+    <path class="ln thin" d="M208 335 V300 H218 V335 M219 335 V303 H230 V335 M380 335 V302 H391 V335"/>
+  </g>
+  </a>
+
+  <!-- ===== 沙发 + 小人 ===== -->
+  <g>
+    <path class="ln fb" d="M222 394 L220 336 Q220 325 232 325 L368 325 Q380 325 380 336 L378 394 Z"/>
+    <path class="ln thin" d="M300 328 V392"/>
+    <path class="ln fb" d="M214 392 L386 392 L393 410 L207 410 Z"/>
+    <path class="ln fb" d="M207 410 L393 410 L393 458 L207 458 Z"/>
+    <path class="ln thin" d="M300 412 V456 M212 448 H388"/>
+    <path class="ln" d="M214 458 V470 M386 458 V470"/>
+
+    <!-- 小人：躺着，头枕在左扶手（两手两脚清晰自然） -->
+    <path class="ln fb" d="M240 356 L296 382 L292 398 L234 372 Z"/>
+    <path class="ln fb" d="M294 380 L312 386 L308 400 L292 398 Z"/>
+    <!-- 两条腿：一前一后自然屈起放在沙发上 -->
+    <path class="ln" d="M310 388 L334 356 L352 392 L360 392"/>
+    <path class="ln" d="M308 396 L340 368 L360 395 L366 395"/>
+    <!-- 两条手臂：一只搭在肚子上，一只自然垂在沙发面 -->
+    <path class="ln" d="M252 364 L274 380 L290 378"/>
+    <path class="ln" d="M242 368 L252 392 L272 393"/>
+  </g>
+  <!-- 扶手（压在小人前面的一侧） -->
+  <path class="ln fb" d="M204 374 L218 352 Q228 346 236 356 L232 380 Z"/>
+  <path class="ln fb" d="M200 458 L200 384 Q200 370 216 370 Q232 370 232 384 L232 458 Z"/>
+  <path class="ln fb" d="M396 374 L382 352 Q372 346 364 356 L368 380 Z"/>
+  <path class="ln fb" d="M368 458 L368 384 Q368 370 384 370 Q400 370 400 384 L400 458 Z"/>
+  <!-- 枕着左扶手的头（顺着躺姿微仰倾斜） -->
+  <g transform="rotate(-32 231 354)">
+    <circle class="ln fb" cx="231" cy="354" r="13.5"/>
+    <path class="ln thin" d="M223 353 q3 3 6 0 M233 353 q3 3 6 0" style="opacity:1"/>
+    <path class="ln thin" d="M229 361 q2 1.5 4 0" style="opacity:1"/>
+  </g>
+  <g class="zz">
+    <text x="246" y="318" font-size="16">z</text>
+    <text x="258" y="304" font-size="20">z</text>
+    <text x="272" y="288" font-size="24">Z</text>
+  </g>
+
+  </g>
+
+  <!-- ===== 左墙：大音箱 → Art ===== -->
+  <a class="hot" href="art/" data-t="Art" data-s="大音箱 · 声音与画" aria-label="音箱：Art">
+  <g>
+    <path class="ln fb" d="M128 275 L203 275 L245 267 L183 267 Z"/>
+    <path class="ln fb" d="M203 275 L245 267 L245 472 L203 522 Z"/>
+    <path class="ln fb" d="M128 275 L203 275 L203 522 L128 522 Z"/>
+    <path class="ln thin" d="M128 508 H203"/>
+    <circle class="ln" cx="165" cy="304" r="9"/><circle class="dot" cx="165" cy="304" r="2.5"/>
+    <circle class="ln" cx="165" cy="358" r="20"/><circle class="ln thin" cx="165" cy="358" r="8"/>
+    <circle class="ln" cx="165" cy="446" r="31"/><circle class="ln thin" cx="165" cy="446" r="18"/><circle class="dot" cx="165" cy="446" r="4"/>
+  </g>
+  </a>
+  <g>
+    <path class="note ln fp" d="M222 246 V224 L238 220 V240 M222 246 a5 4 0 1 1 -1 -1 M238 240 a5 4 0 1 1 -1 -1"/>
+    <path class="note ln fp" d="M196 252 V234 M196 252 a5 4 0 1 1 -1 -1 M196 234 q8 2 8 9"/>
+  </g>
+
+  <!-- ===== 右墙：书桌 ===== -->
+  <g>
+    <path class="ln" d="M640 377 V448 M702 422 V518 M768 422 V518"/>
+    <path class="ln fb" d="M651 382 L693 413 L693 430 L651 397 Z"/>
+    <circle class="dot" cx="672" cy="404" r="2.5"/>
+    <path class="ln fb" d="M640 370 L691 370 L768 415 L702 415 Z"/>
+    <path class="ln fb" d="M640 370 L702 415 L702 422 L640 377 Z"/>
+    <path class="ln fb" d="M702 415 L768 415 L768 422 L702 422 Z"/>
+  </g>
+  <!-- 电脑 → AI -->
+  <a class="hot" href="ai/" data-t="AI" data-s="电脑 · 和机器聊天" aria-label="电脑：AI">
+  <g>
+    <path class="ln fb" d="M667 375 L685 375 L713 392 L694 392 Z"/>
+    <path class="ln thin" d="M674 379 L688 379 M680 384 L697 384 M686 388 L704 388"/>
+    <path class="ln fs" d="M685 375 L689 334 L717 347 L713 392 Z"/>
+    <path class="ln thin" d="M693 346 L705 352 M693 354 L708 361 M693 362 L701 366"/>
+    <path class="fp" d="M695 371 l7 4 v3 l-7 -4 Z"/>
+  </g>
+  </a>
+  <!-- 摊开的书 → Study -->
+  <a class="hot" href="study/" data-t="Study" data-s="摊开的书 · 学习笔记" aria-label="书本：Study">
+  <g>
+    <path class="ln fb" d="M691 398 Q698 394 705 397 L724 410 Q716 407 709 410 Z"/>
+    <path class="ln fb" d="M705 397 Q712 394 718 398 L738 410 Q731 407 724 410 Z"/>
+    <path class="ln thin" d="M697 401 L708 401 M701 405 L712 405 M711 401 L721 401 M716 405 L727 405"/>
+  </g>
+  </a>
+
+  <g transform="translate(450 430) scale(1.2) translate(-300 -430)">
+  <!-- ===== 地毯 + 茶几 ===== -->
+  <ellipse class="ln thin" cx="300" cy="532" rx="190" ry="40"/>
+  <ellipse class="ln faint" cx="300" cy="532" rx="172" ry="32"/>
+  <g>
+    <path class="ln" d="M216 476 V518 M384 476 V518"/>
+    <path class="ln fb" d="M211 452 L389 452 L398 476 L202 476 Z"/>
+    <path class="ln fb" d="M202 476 L398 476 L398 485 L202 485 Z"/>
+    <path class="ln" d="M208 485 V548 M392 485 V548"/>
+    <path class="ln thin" d="M208 526 H392"/>
+  </g>
+  <!-- 水晶球 → Inspiration -->
+  <a class="hot" href="inspiration/" data-t="Inspiration" data-s="水晶球 · 灵光一闪" aria-label="水晶球：Inspiration">
+  <g>
+    <circle class="fp orb" cx="240" cy="442" r="18"/>
+    <circle class="ln" cx="240" cy="442" r="18"/>
+    <path class="ln fb" d="M226 470 L254 470 L250 458 L230 458 Z"/>
+    <path class="ln thin" d="M230 436 Q232 429 239 427" style="stroke:var(--bg);opacity:.9"/>
+    <path class="spark fp" d="M214 424 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 Z"/>
+    <path class="spark fp" d="M264 432 l1.5 -4 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 Z"/>
+  </g>
+  </a>
+  <!-- 电视 → Media -->
+  <a class="hot" href="media/" data-t="Media" data-s="电视机 · 看过的影音" aria-label="电视：Media">
+  <g>
+    <path class="ln" d="M332 412 L350 400 M332 412 L362 408"/>
+    <circle class="ln fb" cx="351" cy="399" r="2.5"/><circle class="ln fb" cx="364" cy="408" r="2.5"/>
+    <path class="ln fb" d="M296 412 Q292 412 292 418 L292 462 Q292 467 298 467 L348 467 Q353 467 353 462 L353 418 Q353 412 348 412 Z"/>
+    <path class="ln fs" d="M299 420 Q299 418 302 418 L333 418 Q337 418 337 421 L337 457 Q337 460 333 460 L302 460 Q299 460 299 457 Z"/>
+    <g class="screen-w"><path class="ln thin" d="M304 430 q4 -4 8 0 t8 0 t8 0 M304 442 q4 -4 8 0 t8 0 t8 0" style="opacity:.8"/></g>
+    <circle class="ln thin" cx="345" cy="427" r="3"/><circle class="ln thin" cx="345" cy="439" r="3"/>
+    <path class="ln thin" d="M342 450 H348 M342 455 H348"/>
+    <path class="ln" d="M300 467 V472 M345 467 V472"/>
+  </g>
+  </a>
+  </g>
+
+  <!-- ===== 垃圾桶（茶几右侧）→ Self-talking ===== -->
+  <g transform="translate(197 0)">
+  <a class="hot" href="self-talking/" data-t="Self-talking" data-s="垃圾桶 · 碎碎念都扔这儿" aria-label="垃圾桶：Self-talking">
+  <g>
+    <path class="ln fb" d="M410 480 L416 550 L442 550 L448 480"/>
+    <ellipse class="ln fb" cx="429" cy="480" rx="19" ry="5"/>
+    <path class="ln thin" d="M420 488 L423 546 M429 488 V547 M438 488 L435 546"/>
+    <path class="ln thin" d="M462 560 c-4 -5 2 -10 7 -8 c5 -2 9 4 6 8 c1 4 -6 7 -9 4 c-3 1 -6 -1 -4 -4"/>
+  </g>
+  </a>
+  </g>
+
+  <!-- ===== 前景小物：猫（来自门口）+ 小花 ===== -->
+  <g transform="translate(176 400) scale(.55)">
+    <path class="ln" d="M84 338 C108 342 114 318 104 310"/>
+    <path class="ln fb" d="M40 342 C35 312 44 290 62 288 C80 290 89 312 85 342 Z"/>
+    <path class="ln fb" d="M46 268 L45 247 L57 256 C61 255 65 255 69 256 L81 247 L80 268 C82 284 44 284 46 268 Z"/>
+    <path class="ln thin" d="M50 256 L51 262 M76 256 L75 262"/>
+    <path class="ln thin" d="M62 290 C60 304 61 320 62 334"/>
+  </g>
+  <g transform="translate(36 0)">
+    <path class="ln" d="M70 590 C68 562 80 544 98 540"/>
+    <path class="ln thin" d="M72 570 c-10 -2 -16 -8 -16 -14 c8 0 14 6 16 14"/>
+    <path class="ln fb" d="M98 540 c-2 -8 6 -10 8 -4 c6 -4 10 4 4 6 c6 4 0 10 -4 6 c0 6 -8 6 -8 0 c-6 2 -8 -6 0 -8 Z"/>
+    <circle class="fp" cx="102" cy="542" r="3"/>
+    <path class="ln fb" d="M54 590 L86 590 L82 608 L58 608 Z"/>
+  </g>
+</g>
+</svg>
+<div class="tip" id="tip"></div>
+</div>
+<p class="cap">Shh! <b>Just have a look around.</b></p>
+</main>
+
+<script>
+(function(){
+  var scene=document.getElementById('scene'),tip=document.getElementById('tip');
+  function show(el,x,y){
+    tip.innerHTML='<b>'+el.dataset.t+'</b>';
+    var r=scene.getBoundingClientRect();
+    tip.style.left=(x-r.left)+'px';tip.style.top=(y-r.top)+'px';tip.classList.add('on');
+  }
+  document.querySelectorAll('.hot').forEach(function(el){
+    el.addEventListener('mousemove',function(e){show(el,e.clientX,e.clientY)});
+    el.addEventListener('mouseleave',function(){tip.classList.remove('on')});
+    el.addEventListener('focus',function(){if(!el.matches(':focus-visible'))return;var b=el.getBoundingClientRect();show(el,b.left+b.width/2,b.top)});
+    el.addEventListener('blur',function(){tip.classList.remove('on')});
+  });
+  var dark=!(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);
+  function apply(){document.body.classList.toggle('t-light',!dark)}
+  apply();
+  document.getElementById('toggle').onclick=function(){dark=!dark;apply()};
+})();
+</script>
+</body>
+</html>

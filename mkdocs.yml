@@ -1,0 +1,136 @@
+# 站点信息
+site_name: Hesychos
+site_url: https://hesychos.com/
+site_author: Hesychos
+site_description: Hesychos 的小屋 —— 笔记、阅读与随想
+
+# 如果把仓库放到 GitHub，可以取消下面两行注释并改成你的仓库地址
+# repo_name: yourname/hesychos
+# repo_url: https://github.com/yourname/hesychos
+
+copyright: Copyright &copy; 2026 Hesychos
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font: false
+
+  features:
+    - navigation.indexes
+    - navigation.top
+    - navigation.tabs
+    - content.code.copy
+    - search.highlight
+    - toc.follow
+
+  # 跟随系统深浅色，并可手动切换
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/white-balance-sunny
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 切换到浅色模式
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - meta
+  - pymdownx.caret
+  - pymdownx.betterem
+  - pymdownx.details
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Study:
+      - study/index.md
+      - 第一篇笔记: study/hello.md
+  - AI:
+      - ai/index.md
+      - 乱七八糟小尝试:
+          - ai/experiments/index.md
+      - 问题-解决-总结:
+          - ai/troubleshooting/index.md
+  - Reading:
+      - reading/index.md
+      - 小说:
+          - reading/fiction/index.md
+      - 散文:
+          - reading/essays/index.md
+      - 社科:
+          - reading/social-science/index.md
+  - Art:
+      - art/index.md
+      - 音乐:
+          - art/music/index.md
+      - 书法:
+          - art/calligraphy/index.md
+      - 审美坤累！:
+          - art/aesthetics/index.md
+  - Media:
+      - media/index.md
+      - 动漫:
+          - media/anime/index.md
+      - 电影:
+          - media/movies/index.md
+      - 音乐:
+          - media/music/index.md
+      - 游戏:
+          - media/games/index.md
+  - Inspiration:
+      - inspiration/index.md
+  - Self-talking:
+      - self-talking/index.md
+
+extra:
+  social:
+    - icon: octicons/home-fill-24
+      link: https://hesychos.com
+    # - icon: fontawesome/brands/github
+    #   link: https://github.com/yourname
+    # - icon: fontawesome/regular/envelope
+    #   link: mailto:you@example.com
+
+extra_css:
+  - css/fonts.css
+  - css/theme.css
+  - css/home.css
+
+extra_javascript:
+  - js/home.js

@@ -1,0 +1,9 @@
+site/
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.hx-secret
+.DS_Store
+Thumbs.db
+

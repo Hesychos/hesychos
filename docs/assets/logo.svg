@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .s { stroke: #1B1B1B; }
+    @media (prefers-color-scheme: dark) { .s { stroke: #EDEDE6; } }
+  </style>
+  <path d="M26 54 V40 Q32 35 38 40 V54 Z" fill="#FFD23F"/>
+  <path class="s" stroke-width="3.5" d="M8 30 L32 9 L56 30"/>
+  <path class="s" stroke-width="3.5" d="M14 26 V54 H50 V26"/>
+  <path class="s" stroke-width="3" d="M26 54 V40 Q32 35 38 40 V54"/>
+</svg>

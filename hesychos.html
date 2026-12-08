@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hesychos 深色版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F1EC;--ink:#1B1B1B;--pop:#FFD23F;--soft:#E3E3DC;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191917;--ink:#EDEDE6;--pop:#FFD23F;--soft:#2A2A27}}
+:root[data-theme="dark"]{--bg:#191917;--ink:#EDEDE6;--pop:#FFD23F;--soft:#2A2A27}
+body.t-light{--bg:#F1F1EC;--ink:#1B1B1B;--pop:#FFD23F;--soft:#E3E3DC}
+body.t-dark{--bg:#191917;--ink:#EDEDE6;--pop:#FFD23F;--soft:#2A2A27}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Gaegu","Comic Sans MS","Segoe Print",cursive;min-height:100vh}
+.stage{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2vw;padding:6vh 6vw}
+.art{display:flex;justify-content:center}
+svg{width:min(100%,460px);height:auto;overflow:visible}
+.ln{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke-width:1.6;opacity:.55}
+.fillpop{fill:var(--pop)}
+.fillsoft{fill:var(--soft)}
+.txt{padding-left:2vw}
+.knock{font-size:clamp(28px,4.9vw,80px);white-space:nowrap;font-weight:700;line-height:1.1;margin:0;letter-spacing:.01em}
+.w{display:inline-block;opacity:0;transform-origin:50% 100%}
+.name{display:block;font-size:clamp(56px,9.5vw,140px);margin-top:.12em;position:relative;width:max-content;opacity:0}
+.name::after{content:"";position:absolute;left:2%;right:2%;bottom:.04em;height:.14em;background:var(--pop);z-index:-1;transform:scaleX(0);transform-origin:left;border-radius:4px}
+
+/* motion: one sequence */
+.play .w{animation:pop .35s cubic-bezier(.3,1.6,.5,1) forwards}
+.play .w:nth-child(1){animation-delay:.9s}
+.play .w:nth-child(2){animation-delay:1.5s}
+.play .w:nth-child(3){animation-delay:2.1s}
+.play .name{animation:in .6s ease-out 3.1s forwards}
+.play .name::after{animation:hl .5s ease-out 3.6s forwards}
+.play .house{animation:shake 1.55s ease-in-out .9s forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.4) rotate(-8deg)}100%{opacity:1;transform:none}}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hl{to{transform:scaleX(1)}}
+@keyframes shake{0%,22.6%,38.7%,61.3%,77.4%,100%{transform:translateX(0)}5.6%,44.3%,83%{transform:translateX(-4px) rotate(-.6deg)}13%,51.6%,90.3%{transform:translateX(3px) rotate(.4deg)}}
+@media (prefers-reduced-motion:reduce){
+  .w,.name{opacity:1!important;animation:none!important;transform:none!important}
+  .name::after{transform:scaleX(1)!important;animation:none!important}
+  .house{animation:none!important}}
+@media (max-width:720px){.knock{font-size:clamp(30px,9vw,64px)}.stage{grid-template-columns:1fr;text-align:center;padding:5vh 7vw}.txt{padding:0}.name{margin-inline:auto}}
+</style>
+</head>
+<body class="t-dark">
+<main class="stage play" id="stage">
+  <div class="art">
+    <svg viewBox="0 0 400 400" role="img" aria-label="一间房门紧闭的小屋">
+      <defs>
+        <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+        </filter>
+      </defs>
+      <g filter="url(#rough)">
+        <path class="ln thin" d="M30 346 C120 349 280 343 372 347"/>
+        <path class="ln" d="M24 342 C120 345 280 339 376 343"/>
+        <g class="house">
+          <path class="fillsoft" d="M90 200 L90 342 L310 342 L310 200 Z" stroke="none"/>
+          <path class="ln" d="M92 200 C91 250 93 300 90 342 M92 202 C150 200 250 203 308 200 M308 200 C310 250 307 300 310 342"/>
+          <path class="ln thin" d="M96 205 C95 255 97 300 95 340"/>
+          <path class="ln" d="M64 206 C110 160 160 112 200 78 C245 114 292 160 336 206"/>
+          <path class="ln thin" d="M70 214 C112 170 160 122 200 90 C240 124 288 168 330 214"/>
+          <path class="ln" d="M262 128 L262 80 L292 80 L292 152"/>
+          <path class="fillpop" d="M150 252 L150 342 L232 342 L232 252 Q191 228 150 252Z" stroke="none"/>
+          <path class="ln" d="M150 342 C149 310 151 280 150 254 C170 232 214 230 232 252 C233 280 231 312 232 342"/>
+          <path class="ln thin" d="M162 342 L162 262 M220 342 L220 262"/>
+          <circle class="ln" cx="218" cy="300" r="5"/>
+          <path class="ln" d="M176 322 L206 322" opacity="0"/>
+          <path class="fillsoft" d="M104 238 h30 v30 h-30z" stroke="none" opacity="0"/>
+          <path class="ln" d="M258 232 L258 268 L290 268 L290 232 Z M274 232 L274 268 M258 250 L290 250"/>
+          <path class="ln" d="M142 342 L240 342"/>
+        </g>
+        <path class="ln" d="M338 342 C342 330 348 330 350 342 M350 342 C352 322 360 322 362 342"/>
+        <g class="cat" transform="translate(21.7 119.7) scale(.65)">
+          <path class="ln tail" d="M84 338 C108 342 114 318 104 310"/>
+          <path class="ln" style="fill:var(--bg)" d="M40 342 C35 312 44 290 62 288 C80 290 89 312 85 342 Z"/>
+          <path class="ln" style="fill:var(--bg)" d="M46 268 L45 247 L57 256 C61 255 65 255 69 256 L81 247 L80 268 C82 284 44 284 46 268 Z"/>
+          <path class="ln thin" d="M50 256 L51 262 M76 256 L75 262"/>
+          <path class="ln thin" d="M62 290 C60 304 61 320 62 334"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="txt">
+    <h1 class="knock">
+      <span class="w">ddok</span> <span class="w">ddok</span> <span class="w">ddok,</span>
+      <span class="name">Hesychos!</span>
+    </h1>
+  </div>
+</main>
+</body>
+</html>

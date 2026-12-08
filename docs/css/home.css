@@ -1,0 +1,904 @@
+/* ========= 首页全屏舞台：无顶部导览、封面转场 + 室内房间 ========= */
+html:has(.hx-home),
+body:has(.hx-home) {
+  overflow: hidden !important;
+  scrollbar-gutter: auto !important;
+  height: 100%;
+  background: var(--md-default-bg-color);
+}
+
+body:has(.hx-home) .md-header,
+body:has(.hx-home) .md-tabs,
+body:has(.hx-home) .md-footer,
+body:has(.hx-home) .md-top,
+body:has(.hx-home) .md-sidebar {
+  display: none !important;
+}
+
+.md-container:has(.hx-home) {
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.md-content--home {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 首页配色变量 */
+.hx-home {
+  --hx-bg: var(--hx-bg-light);
+  --hx-ink: var(--hx-ink-light);
+  --hx-soft: var(--hx-soft-light);
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: var(--hx-bg);
+  color: var(--hx-ink);
+  font-family: var(--hx-font-ui);
+  outline: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+[data-md-color-scheme="slate"] .hx-home {
+  --hx-bg: var(--hx-bg-dark);
+  --hx-ink: var(--hx-ink-dark);
+  --hx-soft: var(--hx-soft-dark);
+}
+
+/* 浅色版的墙体不填色，深色版填一层 soft 色 */
+[data-md-color-scheme="default"] .hx-home .hx-wall {
+  display: none;
+}
+
+/* ========= 极简浮动顶栏 ========= */
+.hx-topbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 5vw;
+  pointer-events: none;
+}
+
+.hx-brand,
+.hx-theme-btn {
+  pointer-events: auto;
+  font-family: var(--hx-font-ui);
+  color: var(--hx-ink);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hx-brand {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  border: none;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+}
+
+.hx-brand::after {
+  position: absolute;
+  right: 2%;
+  bottom: 0.12em;
+  left: 2%;
+  z-index: -1;
+  height: 0.28em;
+  border-radius: 3px;
+  background: var(--hx-hl);
+  content: "";
+}
+
+.hx-home[data-state="room"] .hx-brand {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.hx-theme-btn {
+  padding: 2px 14px;
+  border: 2px solid var(--hx-ink);
+  border-radius: 999px;
+  font-size: 18px;
+  line-height: 1.4;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.hx-theme-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ========= 第一屏：封面小屋 ========= */
+.hx-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+}
+
+.hx-home[data-ready="1"][data-state="cover"] .hx-cover {
+  cursor: pointer;
+}
+
+.hx-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2vw;
+  width: 100%;
+  max-width: 76rem;
+  padding: 4vh 6vw 6vh;
+}
+
+.hx-art {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  transform-origin: center center;
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hx-art svg {
+  width: min(100%, 460px);
+  height: auto;
+  overflow: visible;
+}
+
+.hx-art .ln {
+  fill: none;
+  stroke: var(--hx-ink);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hx-art .thin {
+  stroke-width: 1.6;
+  opacity: 0.55;
+}
+
+.hx-art .fillpop {
+  fill: var(--hx-pop);
+}
+
+.hx-art .fillsoft {
+  fill: var(--hx-soft);
+}
+
+.hx-art .ln.fillbg {
+  fill: var(--hx-bg);
+}
+
+.hx-txt {
+  padding-left: 2vw;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.md-typeset .hx-knock,
+.hx-knock {
+  margin: 0;
+  color: var(--hx-ink);
+  font-family: inherit;
+  font-size: clamp(28px, 4.9vw, 80px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.hx-w {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 50% 100%;
+}
+
+.hx-name {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: max-content;
+  margin-top: 0.12em;
+  font-size: clamp(56px, 9.5vw, 140px);
+  opacity: 0;
+  isolation: isolate;
+}
+
+.hx-name::after {
+  position: absolute;
+  right: 2%;
+  bottom: 0.04em;
+  left: 2%;
+  z-index: -1;
+  height: 0.14em;
+  border-radius: 4px;
+  background: var(--hx-hl);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* 敲门动画序列 */
+.play .hx-w { animation: hx-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
+.play .hx-w:nth-child(1) { animation-delay: 0.9s; }
+.play .hx-w:nth-child(2) { animation-delay: 1.5s; }
+.play .hx-w:nth-child(3) { animation-delay: 2.1s; }
+.play .hx-name { animation: hx-in 0.6s ease-out 3.1s forwards; }
+.play .hx-name::after { animation: hx-hl 0.5s ease-out 3.6s forwards; }
+.play .house { animation: hx-shake 1.55s ease-in-out 0.9s forwards; }
+
+@keyframes hx-pop {
+  0% { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes hx-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hx-hl {
+  to { transform: scaleX(1); }
+}
+
+@keyframes hx-shake {
+  0%, 22.6%, 38.7%, 61.3%, 77.4%, 100% { transform: translateX(0); }
+  5.6%, 44.3%, 83% { transform: translateX(-4px) rotate(-0.6deg); }
+  13%, 51.6%, 90.3% { transform: translateX(3px) rotate(0.4deg); }
+}
+
+/* 动画播完后的轻提示 */
+.hx-hint {
+  position: absolute;
+  bottom: clamp(1.5rem, 4vh, 2.6rem);
+  left: 50%;
+  margin: 0;
+  color: color-mix(in srgb, var(--hx-ink) 56%, transparent);
+  font-size: clamp(18px, 1.8vw, 24px);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.hx-home[data-ready="1"][data-state="cover"] .hx-hint {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  animation: hx-pulse 2.2s ease-in-out 0.6s infinite;
+}
+
+@keyframes hx-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.92; }
+}
+
+/* 点击空白处后：放大左侧小屋 + 背景文字消失 + 下方浮现 Welcome to my little house! */
+.hx-welcome {
+  position: absolute;
+  bottom: clamp(2.2rem, 8vh, 5rem);
+  left: 50%;
+  z-index: 3;
+  margin: 0;
+  color: var(--hx-ink);
+  font-size: clamp(28px, 4.2vw, 56px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 18px);
+  pointer-events: none;
+  transition: opacity 0.75s ease 0.35s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+.hx-home[data-state="welcome"] .hx-txt,
+.hx-home[data-state="exiting"] .hx-txt,
+.hx-home[data-state="room"] .hx-txt {
+  opacity: 0;
+  transform: translateX(24px);
+  pointer-events: none;
+}
+
+.hx-home[data-state="welcome"] .hx-hint,
+.hx-home[data-state="exiting"] .hx-hint,
+.hx-home[data-state="room"] .hx-hint {
+  opacity: 0;
+  animation: none;
+}
+
+.hx-home[data-state="welcome"] .hx-welcome {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hx-home[data-state="exiting"] .hx-welcome {
+  opacity: 0;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hx-home[data-state="exiting"] .hx-cover,
+.hx-home[data-state="room"] .hx-cover {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ========= 第二屏：室内房间 ========= */
+.hx-room {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 3vw 2vh;
+  opacity: 0;
+  transform: scale(0.975);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
+}
+
+.hx-home[data-instant="1"] .hx-cover,
+.hx-home[data-instant="1"] .hx-room,
+.hx-home[data-instant="1"] .hx-brand {
+  transition: none !important;
+}
+
+.hx-home[data-state="room"] .hx-room {
+  z-index: 3;
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.hx-scene {
+  position: relative;
+  width: min(100%, 1200px, calc((100svh - 150px) * 1.385));
+}
+
+.hx-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hx-scene .ln {
+  fill: none;
+  stroke: var(--hx-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hx-scene .thin {
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+
+.hx-scene .faint {
+  stroke-width: 1.3;
+  opacity: 0.22;
+}
+
+.hx-scene .ln.fb,
+.hx-scene .fb {
+  fill: var(--hx-bg);
+}
+
+.hx-scene .ln.fs,
+.hx-scene .fs {
+  fill: var(--hx-soft);
+}
+
+.hx-scene .ln.fp,
+.hx-scene .fp {
+  fill: var(--hx-pop);
+}
+
+.hx-scene .dot {
+  fill: var(--hx-ink);
+  stroke: none;
+}
+
+/* 可点击家具 */
+.hx-scene .hot {
+  cursor: pointer;
+  outline: none;
+}
+
+.hx-scene .hot > g {
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.hx-scene .hot:hover > g,
+.hx-scene .hot:focus-visible > g {
+  transform: translateY(-4px) rotate(-0.6deg);
+}
+
+.hx-scene .hot:hover .ln,
+.hx-scene .hot:focus-visible .ln {
+  stroke-width: 3.4;
+}
+
+/* 悬停标签 */
+.hx-tip {
+  position: absolute;
+  z-index: 10;
+  padding: 2px 12px 4px;
+  border: 2px solid var(--hx-ink);
+  border-radius: 14px 14px 14px 4px;
+  background: var(--hx-bg);
+  color: var(--hx-ink);
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -130%) scale(0.6);
+  transition: opacity 0.15s, transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.hx-tip.on {
+  opacity: 1;
+  transform: translate(-50%, -130%) scale(1);
+}
+
+.hx-tip small {
+  display: block;
+  margin-top: -2px;
+  font-size: 15px;
+  font-weight: 400;
+  opacity: 0.72;
+}
+
+.hx-tip b {
+  background: linear-gradient(transparent 62%, var(--hx-hl) 62%);
+}
+
+.hx-cap {
+  margin: 6px 0 0;
+  font-size: clamp(18px, 2.2vw, 26px);
+  font-weight: 700;
+  text-align: center;
+  opacity: 0.92;
+}
+
+.hx-cap b {
+  background: linear-gradient(transparent 62%, var(--hx-hl) 62%);
+  font-weight: 700;
+  opacity: 1;
+}
+
+/* 室内小动效 */
+.hx-scene .zz text {
+  fill: var(--hx-ink);
+  font-family: var(--hx-font-ui);
+  font-weight: 700;
+  opacity: 0;
+  animation: hx-float 3.2s ease-in-out infinite;
+}
+
+.hx-scene .zz text:nth-child(2) { animation-delay: 1s; }
+.hx-scene .zz text:nth-child(3) { animation-delay: 2s; }
+
+.hx-scene .note {
+  opacity: 0;
+  animation: hx-float 3.6s ease-in-out infinite;
+}
+
+.hx-scene .note:nth-of-type(2) { animation-delay: 1.8s; }
+
+@keyframes hx-float {
+  0% { opacity: 0; transform: translate(0, 6px); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(8px, -22px); }
+}
+
+.hx-scene .orb { animation: hx-glow 2.8s ease-in-out infinite; }
+@keyframes hx-glow { 50% { opacity: 0.6; } }
+
+.hx-scene .spark {
+  animation: hx-twinkle 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hx-scene .spark:nth-of-type(2) { animation-delay: 0.9s; }
+
+@keyframes hx-twinkle {
+  0%, 100% { transform: scale(0.4); opacity: 0.3; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+.hx-scene .screen-w { animation: hx-tv 1.4s steps(2) infinite; }
+@keyframes hx-tv { 50% { transform: translateY(3px); } }
+
+.hx-scene .lamp {
+  animation: hx-sway 6s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 450px 84px;
+}
+
+@keyframes hx-sway {
+  0%, 100% { transform: rotate(1.5deg); }
+  50% { transform: rotate(-1.5deg); }
+}
+
+/* 小猫彩蛋：点击跳一下 + 冒出 meow~ */
+.hx-cat {
+  cursor: pointer;
+  outline: none;
+}
+
+.hx-cat-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.hx-cat.is-meow .hx-cat-body {
+  animation: hx-cat-hop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes hx-cat-hop {
+  0%, 100% { transform: none; }
+  35% { transform: translateY(-9px) scale(1.06, 0.96); }
+  65% { transform: translateY(1px) scale(0.97, 1.03); }
+}
+
+.hx-meow-pop {
+  position: absolute;
+  z-index: 12;
+  padding: 2px 10px 3px;
+  border: 1.8px solid var(--hx-ink);
+  border-radius: 14px 14px 14px 4px;
+  background: var(--hx-bg);
+  color: var(--hx-ink);
+  font-family: var(--hx-font-ui);
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -120%);
+  animation: hx-meow-float 1.15s ease-out forwards;
+}
+
+.hx-meow-pop b {
+  background: linear-gradient(transparent 62%, var(--hx-hl) 62%);
+}
+
+@keyframes hx-meow-float {
+  0% { opacity: 0; transform: translate(-50%, -95%) scale(0.6); }
+  18% { opacity: 1; transform: translate(-50%, -135%) scale(1.05); }
+  32% { opacity: 1; transform: translate(-50%, -140%) scale(1); }
+  100% { opacity: 0; transform: translate(-45%, -200%) scale(0.95); }
+}
+
+/* 花朵盆栽彩蛋：点击花茎轻轻摇晃 */
+.hx-flower {
+  cursor: pointer;
+  outline: none;
+}
+
+.hx-flower-stem {
+  transform-origin: 70px 590px;
+}
+
+.hx-flower.is-sway .hx-flower-stem {
+  animation: hx-flower-sway 0.85s ease-in-out;
+}
+
+@keyframes hx-flower-sway {
+  0%, 100% { transform: rotate(0deg); }
+  18% { transform: rotate(-11deg); }
+  40% { transform: rotate(9deg); }
+  62% { transform: rotate(-5.5deg); }
+  80% { transform: rotate(2.5deg); }
+}
+
+/* 窗户彩蛋：点击切换月亮 / 太阳（左升右落循环） */
+.hx-window {
+  cursor: pointer;
+  outline: none;
+}
+
+.hx-win-moon,
+.hx-win-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hx-win-sun {
+  opacity: 0;
+}
+
+.hx-window.is-day-init .hx-win-moon {
+  opacity: 0;
+}
+
+.hx-window.is-day-init .hx-win-sun {
+  opacity: 1;
+}
+
+.hx-window.is-day .hx-win-moon {
+  animation: hx-sky-set 0.48s ease-in forwards;
+}
+
+.hx-window.is-day .hx-win-sun {
+  animation: hx-sky-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
+}
+
+.hx-window.is-night .hx-win-sun {
+  animation: hx-sky-set 0.48s ease-in forwards;
+}
+
+.hx-window.is-night .hx-win-moon {
+  animation: hx-sky-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
+}
+
+@keyframes hx-sky-set {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  55% {
+    opacity: 0.95;
+    transform: translate(34px, 10px) rotate(14deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(66px, 58px) rotate(32deg);
+  }
+}
+
+@keyframes hx-sky-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-52px, 56px) rotate(-32deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(-18px, 12px) rotate(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+/* 吊灯彩蛋：点击开关灯光 */
+.hx-lamp {
+  cursor: pointer;
+  outline: none;
+}
+
+.hx-lamp-halo {
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.hx-lamp-bulb {
+  transition: fill 0.25s ease;
+}
+
+.hx-lamp-rays {
+  transition: opacity 0.25s ease;
+}
+
+.hx-lamp.is-off .hx-lamp-bulb {
+  fill: var(--hx-bg);
+}
+
+.hx-lamp.is-off .hx-lamp-rays,
+.hx-lamp.is-off .hx-lamp-halo {
+  opacity: 0;
+}
+
+.hx-scene svg {
+  transition: filter 0.35s ease;
+}
+
+.hx-scene.is-dim svg {
+  filter: brightness(0.76);
+}
+
+/* 钟表彩蛋：点击指针转动 */
+.hx-clock {
+  cursor: pointer;
+  outline: none;
+}
+
+.hx-clock-min,
+.hx-clock-hour {
+  transform-origin: 610px 160px;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 小人彩蛋：点击睁眼 + 头顶冒问号，随后恢复睡眠 */
+.hx-sleeper {
+  cursor: pointer;
+  outline: none;
+}
+
+.hx-face-sleep,
+.hx-face-awake,
+.hx-sleeper .zz {
+  transition: opacity 0.2s ease;
+}
+
+.hx-face-awake {
+  opacity: 0;
+}
+
+.hx-sleeper.is-awake .hx-face-sleep,
+.hx-sleeper.is-awake .zz {
+  opacity: 0;
+}
+
+.hx-sleeper.is-awake .hx-face-awake {
+  opacity: 1;
+}
+
+.hx-sleeper-q {
+  fill: var(--hx-pop);
+  font-family: var(--hx-font-ui);
+  font-weight: 700;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: translateY(6px) scale(0.4);
+  transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.3, 1.7, 0.5, 1);
+  pointer-events: none;
+}
+
+.hx-sleeper.is-awake .hx-sleeper-q {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 相框彩蛋：点击以顶边钉子为轴抖动晃几下 */
+.hx-frame {
+  cursor: pointer;
+  outline: none;
+}
+
+.hx-frame-body {
+  transform-origin: 194px 140px;
+}
+
+.hx-frame.is-wobble .hx-frame-body {
+  animation: hx-frame-wobble 0.68s ease-in-out;
+}
+
+@keyframes hx-frame-wobble {
+  0%, 100% { transform: rotate(0deg); }
+  16% { transform: rotate(-9deg); }
+  36% { transform: rotate(7.5deg); }
+  56% { transform: rotate(-4.5deg); }
+  76% { transform: rotate(2.5deg); }
+}
+
+/* 茶几彩蛋：点击震动房间并震碎地板（再点复原） */
+.hx-table {
+  cursor: pointer;
+  outline: none;
+}
+
+.hx-cracks {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.hx-cracks .hx-crack-main {
+  stroke-width: 2.6;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  transition: stroke-dashoffset 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hx-cracks .hx-crack-sub {
+  stroke-width: 1.7;
+  opacity: 0.78;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  transition: stroke-dashoffset 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.06s;
+}
+
+.hx-cracks .hx-debris {
+  fill: var(--hx-bg);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hx-scene.is-cracked .hx-cracks {
+  opacity: 1;
+}
+
+.hx-scene.is-cracked .hx-crack-main,
+.hx-scene.is-cracked .hx-crack-sub {
+  stroke-dashoffset: 0;
+}
+
+.hx-scene.is-cracked .hx-debris {
+  animation: hx-debris-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hx-debris-pop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.5); }
+  35% { opacity: 1; transform: translateY(-10px) scale(1.1); }
+  100% { opacity: 0.9; transform: translateY(0) scale(1); }
+}
+
+.hx-scene.is-quake {
+  animation: hx-room-quake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes hx-room-quake {
+  0%, 100% { transform: none; }
+  12% { transform: translate(-7px, 5px) rotate(-0.7deg); }
+  26% { transform: translate(7px, -4px) rotate(0.7deg); }
+  42% { transform: translate(-6px, -3px) rotate(-0.5deg); }
+  58% { transform: translate(5px, 4px) rotate(0.4deg); }
+  74% { transform: translate(-3px, 2px) rotate(-0.2deg); }
+  88% { transform: translate(2px, -1px); }
+}
+
+/* 响应式适配 */
+@media (max-width: 720px) {
+  .hx-stage {
+    grid-template-columns: 1fr;
+    padding: 3vh 7vw 6vh;
+    text-align: center;
+  }
+
+  .hx-txt {
+    padding: 0;
+  }
+
+  .md-typeset .hx-knock,
+  .hx-knock {
+    font-size: clamp(30px, 9vw, 64px);
+  }
+
+  .hx-name {
+    margin-inline: auto;
+  }
+
+  .hx-welcome {
+    font-size: clamp(24px, 7vw, 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-w, .hx-name { opacity: 1 !important; animation: none !important; transform: none !important; }
+  .hx-name::after { transform: scaleX(1) !important; animation: none !important; }
+  .house, .hx-scene * { animation: none !important; }
+  .hx-scene .zz text, .hx-scene .note { opacity: 1; }
+}
