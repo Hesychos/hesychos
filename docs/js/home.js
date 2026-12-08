@@ -410,40 +410,70 @@
           withAudio(function (ctx) {
             var now = ctx.currentTime;
 
-            // 卡通惊讶上扬音效（主音快速上滑 + 轻快高音尾声）
-            var osc1 = ctx.createOscillator();
-            var osc2 = ctx.createOscillator();
-            var g1 = ctx.createGain();
-            var g2 = ctx.createGain();
+            // 人声共振峰合成：模拟真人被吵醒时短促惊讶的一声 "Huh?!" / "诶?!"
+            var master = ctx.createGain();
+            master.gain.setValueAtTime(0.001, now);
+            master.gain.linearRampToValueAtTime(0.62, now + 0.032);
+            master.gain.setValueAtTime(0.55, now + 0.14);
+            master.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            master.connect(ctx.destination);
 
-            osc1.type = "triangle";
-            osc1.frequency.setValueAtTime(340, now);
-            osc1.frequency.exponentialRampToValueAtTime(820, now + 0.13);
-            osc1.frequency.exponentialRampToValueAtTime(660, now + 0.22);
+            // 1. 开口气声 "h-"（短促带通白噪声，增加真人呼吸感）
+            var breathLen = Math.floor(ctx.sampleRate * 0.08);
+            var breathBuf = ctx.createBuffer(1, breathLen, ctx.sampleRate);
+            var breathData = breathBuf.getChannelData(0);
+            for (var i = 0; i < breathLen; i++) {
+              breathData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / breathLen, 1.5);
+            }
+            var breathSrc = ctx.createBufferSource();
+            breathSrc.buffer = breathBuf;
+            var breathBp = ctx.createBiquadFilter();
+            breathBp.type = "bandpass";
+            breathBp.frequency.setValueAtTime(1650, now);
+            breathBp.Q.value = 1.8;
+            var breathGain = ctx.createGain();
+            breathGain.gain.setValueAtTime(0.24, now);
+            breathGain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+            breathSrc.connect(breathBp);
+            breathBp.connect(breathGain);
+            breathGain.connect(master);
+            breathSrc.start(now);
 
-            g1.gain.setValueAtTime(0.001, now);
-            g1.gain.linearRampToValueAtTime(0.38, now + 0.025);
-            g1.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
+            // 2. 声带锯齿波基频（带惊讶上扬语调：185Hz -> 310Hz -> 275Hz）
+            var glottal = ctx.createOscillator();
+            glottal.type = "sawtooth";
+            glottal.frequency.setValueAtTime(185, now + 0.015);
+            glottal.frequency.exponentialRampToValueAtTime(245, now + 0.07);
+            glottal.frequency.exponentialRampToValueAtTime(315, now + 0.17);
+            glottal.frequency.exponentialRampToValueAtTime(280, now + 0.25);
 
-            osc2.type = "sine";
-            osc2.frequency.setValueAtTime(680, now + 0.06);
-            osc2.frequency.exponentialRampToValueAtTime(1220, now + 0.16);
-            osc2.frequency.exponentialRampToValueAtTime(1000, now + 0.26);
+            // 柔化高频毛刺，保留温暖人声泛音
+            var warmLp = ctx.createBiquadFilter();
+            warmLp.type = "lowpass";
+            warmLp.frequency.setValueAtTime(2600, now);
+            glottal.connect(warmLp);
 
-            g2.gain.setValueAtTime(0.0001, now);
-            g2.gain.setValueAtTime(0.001, now + 0.06);
-            g2.gain.linearRampToValueAtTime(0.22, now + 0.095);
-            g2.gain.exponentialRampToValueAtTime(0.0008, now + 0.27);
+            // 3. 三组人声元音共振峰滤波器（"uh/eh" 惊讶开口音）
+            var formants = [
+              { fStart: 620, fEnd: 740, q: 5.2, gain: 0.75 },
+              { fStart: 1350, fEnd: 1850, q: 6.0, gain: 0.45 },
+              { fStart: 2550, fEnd: 2750, q: 7.0, gain: 0.16 },
+            ];
+            formants.forEach(function (fm) {
+              var bp = ctx.createBiquadFilter();
+              bp.type = "bandpass";
+              bp.frequency.setValueAtTime(fm.fStart, now + 0.015);
+              bp.frequency.exponentialRampToValueAtTime(fm.fEnd, now + 0.18);
+              bp.Q.value = fm.q;
+              var fg = ctx.createGain();
+              fg.gain.value = fm.gain;
+              warmLp.connect(bp);
+              bp.connect(fg);
+              fg.connect(master);
+            });
 
-            osc1.connect(g1);
-            g1.connect(ctx.destination);
-            osc2.connect(g2);
-            g2.connect(ctx.destination);
-
-            osc1.start(now);
-            osc1.stop(now + 0.25);
-            osc2.start(now + 0.06);
-            osc2.stop(now + 0.28);
+            glottal.start(now + 0.015);
+            glottal.stop(now + 0.29);
           });
         }
 
@@ -457,16 +487,26 @@
             sleeperPop = null;
           }
           var r = scene.getBoundingClientRect();
-          var b = sleeperEl.getBoundingClientRect();
+          var headEl = sleeperEl.querySelector("[data-hx-sleeper-head]") || sleeperEl;
+          var hb = headEl.getBoundingClientRect();
+          var headX = hb.left + hb.width / 2 - r.left;
+          var headTop = hb.top - r.top;
+
           var pop = document.createElement("div");
           pop.className = "hx-sleeper-pop";
-          pop.innerHTML = "You interrupted <b>Mike Panhh's</b> sweet sleep!";
-          var rawLeft = b.left + b.width * 0.28 - r.left;
-          var minLeft = Math.min(r.width * 0.5, 130);
-          var maxLeft = Math.max(r.width * 0.5, r.width - 130);
-          var clampedLeft = Math.max(minLeft, Math.min(maxLeft, rawLeft));
-          pop.style.left = clampedLeft + "px";
-          pop.style.top = (b.top - r.top + 2) + "px";
+          pop.innerHTML =
+            "You interrupted <b>Mike Panhh's</b> sweet sleep!" +
+            '<svg class="hx-sleeper-tail" viewBox="0 0 18 13" aria-hidden="true">' +
+            '<path class="tail-fill" d="M2 0 L9 11 L16 0 Z"/>' +
+            '<path class="tail-stroke" d="M2 1 Q5 6 9 11 Q12 6 16 1"/>' +
+            "</svg>";
+
+          var halfLimit = Math.min(r.width * 0.44, 140);
+          var clampedLeft = Math.max(halfLimit, Math.min(r.width - halfLimit, headX));
+          var tailOffset = Math.max(-76, Math.min(76, headX - clampedLeft));
+          pop.style.setProperty("--tail-x", tailOffset.toFixed(1) + "px");
+          pop.style.left = clampedLeft.toFixed(1) + "px";
+          pop.style.top = (headTop - 16).toFixed(1) + "px";
           scene.appendChild(pop);
           sleeperPop = pop;
 
@@ -478,7 +518,7 @@
               sleeperPop = null;
             }
             wakeTimer = null;
-          }, 2600);
+          }, 2700);
         }
         sleeperEl.addEventListener("click", wakeSleeper);
         sleeperEl.addEventListener("keydown", function (e) {

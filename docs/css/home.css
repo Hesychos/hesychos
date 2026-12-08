@@ -789,10 +789,10 @@ body:has(.hx-home) .md-sidebar {
 .hx-sleeper-pop {
   position: absolute;
   z-index: 13;
-  max-width: min(84vw, 310px);
-  padding: 5px 12px 6px;
-  border: 1.8px solid var(--hx-ink);
-  border-radius: 14px 14px 14px 4px;
+  max-width: min(82vw, 290px);
+  padding: 6px 14px 7px;
+  border: 2.2px solid var(--hx-ink);
+  border-radius: 22px 17px 21px 16px / 17px 21px 16px 20px;
   background: var(--hx-bg);
   color: var(--hx-ink);
   font-family: var(--hx-font-ui);
@@ -801,20 +801,46 @@ body:has(.hx-home) .md-sidebar {
   line-height: 1.25;
   text-align: center;
   pointer-events: none;
-  transform: translate(-50%, -115%);
-  animation: hx-sleeper-pop-in 2.6s ease-out forwards;
+  box-shadow: 1.5px 2px 0 color-mix(in srgb, var(--hx-ink) 28%, transparent);
+  transform-origin: calc(50% + var(--tail-x, 0px)) 100%;
+  transform: translate(-50%, -100%);
+  animation: hx-sleeper-pop-in 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .hx-sleeper-pop b {
   background: linear-gradient(transparent 62%, var(--hx-hl) 62%);
 }
 
+.hx-sleeper-tail {
+  position: absolute;
+  left: calc(50% + var(--tail-x, 0px));
+  bottom: -11px;
+  width: 18px;
+  height: 13px;
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hx-sleeper-tail path.tail-fill {
+  fill: var(--hx-bg);
+  stroke: none;
+}
+
+.hx-sleeper-tail path.tail-stroke {
+  fill: none;
+  stroke: var(--hx-ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 @keyframes hx-sleeper-pop-in {
-  0% { opacity: 0; transform: translate(-50%, -88%) scale(0.65); }
-  10% { opacity: 1; transform: translate(-50%, -118%) scale(1.04); }
-  16% { opacity: 1; transform: translate(-50%, -115%) scale(1); }
-  84% { opacity: 1; transform: translate(-50%, -118%) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -138%) scale(0.96); }
+  0% { opacity: 0; transform: translate(-50%, -82%) scale(0.45); }
+  11% { opacity: 1; transform: translate(-50%, -104%) scale(1.05); }
+  17% { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+  84% { opacity: 1; transform: translate(-50%, -102%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -118%) scale(0.92); }
 }
 
 /* 相框彩蛋：点击以顶边钉子为轴抖动晃几下 */
