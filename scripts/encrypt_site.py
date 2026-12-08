@@ -325,7 +325,7 @@ def inject_wordclouds() -> int:
         rel_dir = idx_md.parent.relative_to(DOCS_DIR)
         parts = rel_dir.parts
         # Skip root homepage and private self-talking section
-        if not parts or parts[0] == "self-talking":
+        if not parts or parts[0] in ("self-talking", "study"):
             continue
         # Only inject into subsection index pages (depth >= 2) or Study (which holds notes directly)
         note_files = [
