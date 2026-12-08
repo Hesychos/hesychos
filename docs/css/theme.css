@@ -192,19 +192,7 @@
 }
 
 @media screen and (min-width: 76.25em) {
-  /* 有子页面返回上一级按钮时才在左侧栏顶部留出位置 */
-  .md-sidebar--primary .md-sidebar__inner:has(.hx-side-back) {
-    position: relative;
-    padding-top: 2.35rem;
-  }
-
-  .hx-side-back {
-    position: absolute;
-    top: 0;
-    left: 0.6rem;
-    display: block;
-  }
-
+  .hx-side-back,
   .hx-page-bar .hx-back-room {
     display: none;
   }
