@@ -440,10 +440,8 @@
 }
 
 @media (max-width: 720px) {
-  .hx-dock-tab {
-    top: auto;
-    bottom: 1.4rem;
-    transform: none;
+  .hx-dock {
+    display: none !important;
   }
 }
 
