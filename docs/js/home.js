@@ -102,7 +102,114 @@
       }, holdMs);
     }
 
-    // 播放封面敲门动画
+    // 移动端兼容的共享 Web Audio 解锁器（封面敲门声 + 室内彩蛋共用）
+    var sharedAudioCtx = null;
+    function getSharedAudioCtx() {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+        try { navigator.audioSession.type = "playback"; } catch (e) {}
+      }
+      if (!sharedAudioCtx) {
+        sharedAudioCtx = new AC();
+      }
+      return sharedAudioCtx;
+    }
+
+    function unlockAudioOnce() {
+      try {
+        var ctx = getSharedAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+        // 播放 1 帧静音缓冲以在 iOS Safari 上激活音频通道
+        var buf = ctx.createBuffer(1, 1, 22050);
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        if (src.start) src.start(0);
+      } catch (e) {}
+    }
+    ["touchstart", "pointerdown", "click"].forEach(function (ev) {
+      document.addEventListener(ev, unlockAudioOnce, { once: true, passive: true, capture: true });
+    });
+
+    function withAudio(fn) {
+      try {
+        var ctx = getSharedAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === "suspended" && ctx.resume) {
+          var p = ctx.resume();
+          if (p && typeof p.then === "function") {
+            p.then(function () { fn(ctx); }).catch(function () {});
+            return;
+          }
+        }
+        fn(ctx);
+      } catch (e) {}
+    }
+
+    // 合成真实木门敲门声（指节瞬态脆响 + 木门空腔共鸣）
+    function playDoorKnock(pitchMul, volMul) {
+      var scheduledAt = Date.now();
+      withAudio(function (ctx) {
+        // 如果浏览器在冷启动时拦截了自动播放，避免之后点击时延迟补播
+        if (root.dataset.state !== "cover" || Date.now() - scheduledAt > 250) return;
+        var now = ctx.currentTime;
+        var p = pitchMul || 1;
+        var v = volMul || 1;
+
+        // 1. 木门空腔低频共鸣（主敲击体）
+        var bodyOsc = ctx.createOscillator();
+        var bodyGain = ctx.createGain();
+        bodyOsc.type = "triangle";
+        bodyOsc.frequency.setValueAtTime(215 * p, now);
+        bodyOsc.frequency.exponentialRampToValueAtTime(98 * p, now + 0.068);
+        bodyGain.gain.setValueAtTime(0.001, now);
+        bodyGain.gain.linearRampToValueAtTime(0.52 * v, now + 0.004);
+        bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+        bodyOsc.connect(bodyGain);
+        bodyGain.connect(ctx.destination);
+        bodyOsc.start(now);
+        bodyOsc.stop(now + 0.1);
+
+        // 2. 木质泛音（增加“笃”的木头质感）
+        var woodOsc = ctx.createOscillator();
+        var woodGain = ctx.createGain();
+        woodOsc.type = "sine";
+        woodOsc.frequency.setValueAtTime(420 * p, now);
+        woodOsc.frequency.exponentialRampToValueAtTime(235 * p, now + 0.036);
+        woodGain.gain.setValueAtTime(0.001, now);
+        woodGain.gain.linearRampToValueAtTime(0.24 * v, now + 0.003);
+        woodGain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+        woodOsc.connect(woodGain);
+        woodGain.connect(ctx.destination);
+        woodOsc.start(now);
+        woodOsc.stop(now + 0.052);
+
+        // 3. 指节触门短促起音（带通噪声瞬态）
+        var tapLen = Math.floor(ctx.sampleRate * 0.028);
+        var tapBuf = ctx.createBuffer(1, tapLen, ctx.sampleRate);
+        var tapData = tapBuf.getChannelData(0);
+        for (var i = 0; i < tapLen; i++) {
+          tapData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / tapLen, 3.2);
+        }
+        var tapSrc = ctx.createBufferSource();
+        tapSrc.buffer = tapBuf;
+        var tapBp = ctx.createBiquadFilter();
+        tapBp.type = "bandpass";
+        tapBp.frequency.value = 980 * p;
+        tapBp.Q.value = 2.2;
+        var tapGain = ctx.createGain();
+        tapGain.gain.setValueAtTime(0.36 * v, now);
+        tapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.026);
+        tapSrc.connect(tapBp);
+        tapBp.connect(tapGain);
+        tapGain.connect(ctx.destination);
+        tapSrc.start(now);
+      });
+    }
+
+    // 播放封面敲门动画（同步三下敲门声：0.9s / 1.5s / 2.1s）
     function startCover() {
       clearTimers();
       root.dataset.state = "cover";
@@ -118,6 +225,9 @@
         stage.classList.add("play");
       }
       if (!reduceMotion) {
+        later(function () { playDoorKnock(1.0, 0.96); }, 900);
+        later(function () { playDoorKnock(0.96, 0.9); }, 1500);
+        later(function () { playDoorKnock(1.04, 1.0); }, 2100);
         later(function () {
           root.dataset.ready = "1";
         }, 4100);
@@ -175,52 +285,6 @@
           tip.classList.remove("on");
         });
       });
-      // 移动端兼容的共享 Web Audio 解锁器（解决 iOS/Android 首次点击静音、静音键拦截与 suspended 调度问题）
-      var sharedAudioCtx = null;
-      function getSharedAudioCtx() {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return null;
-        if (navigator.audioSession && navigator.audioSession.type !== "playback") {
-          try { navigator.audioSession.type = "playback"; } catch (e) {}
-        }
-        if (!sharedAudioCtx) {
-          sharedAudioCtx = new AC();
-        }
-        return sharedAudioCtx;
-      }
-
-      function unlockAudioOnce() {
-        try {
-          var ctx = getSharedAudioCtx();
-          if (!ctx) return;
-          if (ctx.state === "suspended" && ctx.resume) ctx.resume();
-          // 播放 1 帧静音缓冲以在 iOS Safari 上激活音频通道
-          var buf = ctx.createBuffer(1, 1, 22050);
-          var src = ctx.createBufferSource();
-          src.buffer = buf;
-          src.connect(ctx.destination);
-          if (src.start) src.start(0);
-        } catch (e) {}
-      }
-      ["touchstart", "pointerdown", "click"].forEach(function (ev) {
-        document.addEventListener(ev, unlockAudioOnce, { once: true, passive: true, capture: true });
-      });
-
-      function withAudio(fn) {
-        try {
-          var ctx = getSharedAudioCtx();
-          if (!ctx) return;
-          if (ctx.state === "suspended" && ctx.resume) {
-            var p = ctx.resume();
-            if (p && typeof p.then === "function") {
-              p.then(function () { fn(ctx); }).catch(function () {});
-              return;
-            }
-          }
-          fn(ctx);
-        } catch (e) {}
-      }
-
       // 小猫彩蛋：点击叫一下（轻柔合成猫叫 + 跳一下 + 冒出 meow~ 气泡）
       var cat = scene.querySelector("[data-hx-cat]");
       if (cat) {
