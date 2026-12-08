@@ -1,6 +1,6 @@
 # 站点信息
 site_name: Hesychos
-site_url: https://hesychos.com/
+site_url: https://hesychoss.com/
 site_author: Hesychos
 site_description: Hesychos 的小屋 —— 笔记、阅读与随想
 
@@ -121,7 +121,7 @@ nav:
 extra:
   social:
     - icon: octicons/home-fill-24
-      link: https://hesychos.com
+      link: https://hesychoss.com
     # - icon: fontawesome/brands/github
     #   link: https://github.com/yourname
     # - icon: fontawesome/regular/envelope
