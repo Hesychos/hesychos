@@ -18,7 +18,7 @@
     {% set back_label = ("back to " ~ ns.parent_title) if ns.parent_url else "back home" %}
     {% set back_text = "←" if ns.parent_url else "HOME" %}
     <div class="hx-side-back" id="hx-side-back">
-      <a class="hx-back-room" href="{{ back_href }}" title="{{ back_label }}" aria-label="{{ back_label }}">
+      <a class="hx-back-room{% if not ns.parent_url %} hx-back-room--home{% endif %}" href="{{ back_href }}" title="{{ back_label }}" aria-label="{{ back_label }}">
         <span class="hx-back-arrow" aria-hidden="true">{{ back_text }}</span>
       </a>
     </div>
@@ -43,7 +43,7 @@
     {% set back_label = ("back to " ~ ns.parent_title) if ns.parent_url else "back home" %}
     {% set back_text = "←" if ns.parent_url else "HOME" %}
     <div class="hx-page-bar">
-      <a class="hx-back-room" href="{{ back_href }}" title="{{ back_label }}" aria-label="{{ back_label }}">
+      <a class="hx-back-room{% if not ns.parent_url %} hx-back-room--home{% endif %}" href="{{ back_href }}" title="{{ back_label }}" aria-label="{{ back_label }}">
         <span class="hx-back-arrow" aria-hidden="true">{{ back_text }}</span>
       </a>
     </div>

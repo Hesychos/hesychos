@@ -984,7 +984,7 @@ body:has(.hx-home) .md-sidebar {
   .hx-m-table { transform: translateY(46px); }
   .hx-m-cracks { transform: translateY(46px); }
   .hx-m-trash { transform: translateY(60px); }
-  .hx-m-cat { transform: translate(24px, 52px); }
+  .hx-m-cat { transform: translate(75px, 30px); }
   .hx-m-flower { transform: translate(46px, 50px); }
 
   .hx-cap {

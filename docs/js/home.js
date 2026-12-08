@@ -1309,11 +1309,41 @@
     });
   }
 
+  function initMobileNav() {
+    var nav = document.querySelector(".md-nav--primary");
+    if (!nav || nav.dataset.hxMobileNavBound) return;
+    nav.dataset.hxMobileNavBound = "1";
+
+    // 红框：点击抽屉顶部小屋图标或 Hesychos，返回首页房子外观
+    var drawerTitle = nav.querySelector('label.md-nav__title[for="__drawer"]');
+    if (drawerTitle) {
+      var logoLink = drawerTitle.querySelector("a.md-logo");
+      if (logoLink) {
+        drawerTitle.style.cursor = "pointer";
+        drawerTitle.addEventListener("click", function (e) {
+          if (e.target && e.target.closest && e.target.closest("a.md-logo")) return;
+          e.preventDefault();
+          window.location.href = logoLink.href.split("#")[0];
+        });
+      }
+    }
+
+    // 蓝框：点击抽屉里的 Home，直接返回房子内部（#room）
+    var topLinks = nav.querySelectorAll(":scope > .md-nav__list > .md-nav__item > a.md-nav__link");
+    topLinks.forEach(function (a) {
+      if ((a.textContent || "").trim().toLowerCase() === "home") {
+        var base = a.getAttribute("href") || "./";
+        a.setAttribute("href", base.split("#")[0] + "#room");
+      }
+    });
+  }
+
   function initAll() {
     initHome();
     initDock();
     initLock();
     initWordCloud();
+    initMobileNav();
   }
 
   if (document.readyState === "loading") {

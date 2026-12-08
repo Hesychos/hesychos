@@ -443,6 +443,18 @@
   .hx-dock {
     display: none !important;
   }
+
+  .hx-back-room--home {
+    display: none !important;
+  }
+
+  .hx-page-bar:has(.hx-back-room--home):not(:has(.hx-relock-btn)) {
+    display: none;
+  }
+
+  .hx-page-bar:has(.hx-back-room--home):has(.hx-relock-btn) {
+    justify-content: flex-end;
+  }
 }
 
 /* ========= Self-talking 手绘风密码锁 ========= */
