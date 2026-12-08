@@ -148,7 +148,7 @@
       } catch (e) {}
     }
 
-    // 合成真实木门敲门声（直接在 AudioContext 时间轴上精确定时，避免手机端 setTimeout 被拦截）
+    // 合成自然实木敲门声（纯脉冲激励木门三阶共振模态，无电子滑音）
     var knockNodes = [];
     function stopScheduledKnocks() {
       while (knockNodes.length) {
@@ -160,74 +160,76 @@
       var p = pitchMul || 1;
       var v = volMul || 1;
 
-      // 1. 木门共鸣主敲击体（适配手机扬声器的中低频段）
-      var bodyOsc = ctx.createOscillator();
-      var bodyGain = ctx.createGain();
-      bodyOsc.type = "triangle";
-      bodyOsc.frequency.setValueAtTime(290 * p, when);
-      bodyOsc.frequency.exponentialRampToValueAtTime(125 * p, when + 0.065);
-      bodyGain.gain.setValueAtTime(0.0001, when);
-      bodyGain.gain.linearRampToValueAtTime(0.85 * v, when + 0.004);
-      bodyGain.gain.exponentialRampToValueAtTime(0.0008, when + 0.095);
-      bodyOsc.connect(bodyGain);
-      bodyGain.connect(ctx.destination);
-      bodyOsc.start(when);
-      bodyOsc.stop(when + 0.105);
-      knockNodes.push(bodyOsc);
-
-      // 2. 清脆木质泛音（“笃”的木头质感）
-      var woodOsc = ctx.createOscillator();
-      var woodGain = ctx.createGain();
-      woodOsc.type = "sine";
-      woodOsc.frequency.setValueAtTime(620 * p, when);
-      woodOsc.frequency.exponentialRampToValueAtTime(310 * p, when + 0.036);
-      woodGain.gain.setValueAtTime(0.0001, when);
-      woodGain.gain.linearRampToValueAtTime(0.45 * v, when + 0.003);
-      woodGain.gain.exponentialRampToValueAtTime(0.0008, when + 0.05);
-      woodOsc.connect(woodGain);
-      woodGain.connect(ctx.destination);
-      woodOsc.start(when);
-      woodOsc.stop(when + 0.055);
-      knockNodes.push(woodOsc);
-
-      // 3. 指节触门短促起音（带通噪声瞬态）
-      var tapLen = Math.floor(ctx.sampleRate * 0.032);
-      var tapBuf = ctx.createBuffer(1, tapLen, ctx.sampleRate);
-      var tapData = tapBuf.getChannelData(0);
-      for (var i = 0; i < tapLen; i++) {
-        tapData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / tapLen, 2.8);
+      // 构造 16ms 短促指节敲击脉冲（自然木门激发源）
+      var impLen = Math.floor(ctx.sampleRate * 0.018);
+      var impBuf = ctx.createBuffer(1, impLen, ctx.sampleRate);
+      var impData = impBuf.getChannelData(0);
+      for (var i = 0; i < impLen; i++) {
+        var env = Math.sin((i / impLen) * Math.PI) * Math.pow(1 - i / impLen, 1.8);
+        impData[i] = (Math.random() * 2 - 1) * env;
       }
-      var tapSrc = ctx.createBufferSource();
-      tapSrc.buffer = tapBuf;
-      var tapBp = ctx.createBiquadFilter();
-      tapBp.type = "bandpass";
-      tapBp.frequency.value = 1250 * p;
-      tapBp.Q.value = 1.9;
-      var tapGain = ctx.createGain();
-      tapGain.gain.setValueAtTime(0.58 * v, when);
-      tapGain.gain.exponentialRampToValueAtTime(0.0008, when + 0.03);
-      tapSrc.connect(tapBp);
-      tapBp.connect(tapGain);
-      tapGain.connect(ctx.destination);
-      tapSrc.start(when);
-      knockNodes.push(tapSrc);
+
+      function fireImpulse(t, gainScale, modes) {
+        var src = ctx.createBufferSource();
+        src.buffer = impBuf;
+        var out = ctx.createGain();
+        out.gain.value = gainScale;
+        out.connect(ctx.destination);
+
+        modes.forEach(function (m) {
+          var bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = m.f * p;
+          bp.Q.value = m.q;
+          var mg = ctx.createGain();
+          mg.gain.value = m.g;
+          src.connect(bp);
+          bp.connect(mg);
+          mg.connect(out);
+        });
+
+        src.start(t);
+        knockNodes.push(src);
+      }
+
+      // 主敲击：空腔低频(165Hz) + 实木板体(355Hz) + 表面干脆木声(810Hz)
+      fireImpulse(when, 1.85 * v, [
+        { f: 165, q: 7.5, g: 1.0 },
+        { f: 355, q: 8.5, g: 0.72 },
+        { f: 810, q: 5.0, g: 0.34 },
+      ]);
+      // 极轻的门后木腔回声（22ms 后，增加真实空间感）
+      fireImpulse(when + 0.022, 0.28 * v, [
+        { f: 155, q: 6.0, g: 0.9 },
+        { f: 320, q: 6.5, g: 0.5 },
+      ]);
     }
 
-    function scheduleThreeKnocks() {
+    function scheduleThreeKnocksFromNow() {
       stopScheduledKnocks();
       try {
         var ctx = getSharedAudioCtx();
         if (!ctx) return;
         if (ctx.state === "suspended" && ctx.resume) ctx.resume();
         var t0 = ctx.currentTime;
-        // 与 CSS 敲门动画完全对齐：0.9s / 1.5s / 2.1s
-        scheduleDoorKnock(ctx, t0 + 0.9, 1.0, 0.96);
-        scheduleDoorKnock(ctx, t0 + 1.5, 0.96, 0.9);
-        scheduleDoorKnock(ctx, t0 + 2.1, 1.04, 1.0);
+        // 与 hx-shake 1.55s 关键帧完全同步：0% / 38.7%(0.60s) / 77.4%(1.20s)
+        scheduleDoorKnock(ctx, t0 + 0.02, 1.0, 0.95);
+        scheduleDoorKnock(ctx, t0 + 0.62, 0.96, 0.88);
+        scheduleDoorKnock(ctx, t0 + 1.22, 1.03, 1.0);
       } catch (e) {}
     }
 
-    // 播放封面敲门动画（同步三下敲门声：0.9s / 1.5s / 2.1s）
+    // 直接监听小屋摇晃动画启动事件，确保三下敲门声与房子晃动严格同步
+    var houseEl = cover ? cover.querySelector(".house") : null;
+    if (houseEl) {
+      houseEl.addEventListener("animationstart", function (e) {
+        if (e.animationName === "hx-shake" && root.dataset.state === "cover") {
+          scheduleThreeKnocksFromNow();
+        }
+      });
+    }
+
+    // 播放封面敲门动画（由 .house 的 hx-shake 动画事件精准触发三下敲门声）
     function startCover() {
       clearTimers();
       stopScheduledKnocks();
@@ -244,7 +246,6 @@
         stage.classList.add("play");
       }
       if (!reduceMotion) {
-        scheduleThreeKnocks();
         later(function () {
           root.dataset.ready = "1";
         }, 4100);
