@@ -786,21 +786,35 @@ body:has(.hx-home) .md-sidebar {
   opacity: 1;
 }
 
-.hx-sleeper-q {
-  fill: var(--hx-pop);
+.hx-sleeper-pop {
+  position: absolute;
+  z-index: 13;
+  max-width: min(84vw, 310px);
+  padding: 5px 12px 6px;
+  border: 1.8px solid var(--hx-ink);
+  border-radius: 14px 14px 14px 4px;
+  background: var(--hx-bg);
+  color: var(--hx-ink);
   font-family: var(--hx-font-ui);
+  font-size: clamp(14px, 3.6vw, 18px);
   font-weight: 700;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transform: translateY(6px) scale(0.4);
-  transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.3, 1.7, 0.5, 1);
+  line-height: 1.25;
+  text-align: center;
   pointer-events: none;
+  transform: translate(-50%, -115%);
+  animation: hx-sleeper-pop-in 2.6s ease-out forwards;
 }
 
-.hx-sleeper.is-awake .hx-sleeper-q {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+.hx-sleeper-pop b {
+  background: linear-gradient(transparent 62%, var(--hx-hl) 62%);
+}
+
+@keyframes hx-sleeper-pop-in {
+  0% { opacity: 0; transform: translate(-50%, -88%) scale(0.65); }
+  10% { opacity: 1; transform: translate(-50%, -118%) scale(1.04); }
+  16% { opacity: 1; transform: translate(-50%, -115%) scale(1); }
+  84% { opacity: 1; transform: translate(-50%, -118%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -138%) scale(0.96); }
 }
 
 /* 相框彩蛋：点击以顶边钉子为轴抖动晃几下 */

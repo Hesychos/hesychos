@@ -359,18 +359,90 @@
         });
       }
 
-      // 小人彩蛋：点击睁眼、头上冒问号，约 1.8 秒后继续睡
+      // 小人彩蛋：点击睁眼 + 惊讶音效 + 头顶冒气泡，约 2.6 秒后继续睡
       var sleeperEl = scene.querySelector("[data-hx-sleeper]");
       if (sleeperEl) {
         var wakeTimer = null;
+        var sleeperPop = null;
+        var sleeperAudioCtx = null;
+
+        function playSurpriseSound() {
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!sleeperAudioCtx) sleeperAudioCtx = new AC();
+            if (sleeperAudioCtx.state === "suspended") sleeperAudioCtx.resume();
+            var now = sleeperAudioCtx.currentTime;
+
+            // 卡通惊讶上扬音效（主音快速上滑 + 轻快高音尾声）
+            var osc1 = sleeperAudioCtx.createOscillator();
+            var osc2 = sleeperAudioCtx.createOscillator();
+            var g1 = sleeperAudioCtx.createGain();
+            var g2 = sleeperAudioCtx.createGain();
+
+            osc1.type = "triangle";
+            osc1.frequency.setValueAtTime(320, now);
+            osc1.frequency.exponentialRampToValueAtTime(790, now + 0.13);
+            osc1.frequency.exponentialRampToValueAtTime(640, now + 0.22);
+
+            g1.gain.setValueAtTime(0.001, now);
+            g1.gain.linearRampToValueAtTime(0.2, now + 0.025);
+            g1.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
+
+            osc2.type = "sine";
+            osc2.frequency.setValueAtTime(640, now + 0.06);
+            osc2.frequency.exponentialRampToValueAtTime(1180, now + 0.16);
+            osc2.frequency.exponentialRampToValueAtTime(980, now + 0.26);
+
+            g2.gain.setValueAtTime(0.0001, now);
+            g2.gain.setValueAtTime(0.001, now + 0.06);
+            g2.gain.linearRampToValueAtTime(0.11, now + 0.095);
+            g2.gain.exponentialRampToValueAtTime(0.0008, now + 0.27);
+
+            osc1.connect(g1);
+            g1.connect(sleeperAudioCtx.destination);
+            osc2.connect(g2);
+            g2.connect(sleeperAudioCtx.destination);
+
+            osc1.start(now);
+            osc1.stop(now + 0.25);
+            osc2.start(now + 0.06);
+            osc2.stop(now + 0.28);
+          } catch (e) {}
+        }
+
         function wakeSleeper(e) {
           if (e) e.stopPropagation();
+          playSurpriseSound();
           sleeperEl.classList.add("is-awake");
+
+          if (sleeperPop) {
+            sleeperPop.remove();
+            sleeperPop = null;
+          }
+          var r = scene.getBoundingClientRect();
+          var b = sleeperEl.getBoundingClientRect();
+          var pop = document.createElement("div");
+          pop.className = "hx-sleeper-pop";
+          pop.innerHTML = "You interrupted <b>Mike Panhh's</b> sweet sleep!";
+          var rawLeft = b.left + b.width * 0.28 - r.left;
+          var minLeft = Math.min(r.width * 0.5, 130);
+          var maxLeft = Math.max(r.width * 0.5, r.width - 130);
+          var clampedLeft = Math.max(minLeft, Math.min(maxLeft, rawLeft));
+          pop.style.left = clampedLeft + "px";
+          pop.style.top = (b.top - r.top + 2) + "px";
+          scene.appendChild(pop);
+          sleeperPop = pop;
+
           if (wakeTimer) window.clearTimeout(wakeTimer);
           wakeTimer = window.setTimeout(function () {
             sleeperEl.classList.remove("is-awake");
+            if (sleeperPop === pop) {
+              pop.remove();
+              sleeperPop = null;
+            }
             wakeTimer = null;
-          }, 1800);
+          }, 2600);
         }
         sleeperEl.addEventListener("click", wakeSleeper);
         sleeperEl.addEventListener("keydown", function (e) {
