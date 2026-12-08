@@ -175,16 +175,57 @@
           tip.classList.remove("on");
         });
       });
+      // 移动端兼容的共享 Web Audio 解锁器（解决 iOS/Android 首次点击静音、静音键拦截与 suspended 调度问题）
+      var sharedAudioCtx = null;
+      function getSharedAudioCtx() {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+          try { navigator.audioSession.type = "playback"; } catch (e) {}
+        }
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new AC();
+        }
+        return sharedAudioCtx;
+      }
+
+      function unlockAudioOnce() {
+        try {
+          var ctx = getSharedAudioCtx();
+          if (!ctx) return;
+          if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+          // 播放 1 帧静音缓冲以在 iOS Safari 上激活音频通道
+          var buf = ctx.createBuffer(1, 1, 22050);
+          var src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.connect(ctx.destination);
+          if (src.start) src.start(0);
+        } catch (e) {}
+      }
+      ["touchstart", "pointerdown", "click"].forEach(function (ev) {
+        document.addEventListener(ev, unlockAudioOnce, { once: true, passive: true, capture: true });
+      });
+
+      function withAudio(fn) {
+        try {
+          var ctx = getSharedAudioCtx();
+          if (!ctx) return;
+          if (ctx.state === "suspended" && ctx.resume) {
+            var p = ctx.resume();
+            if (p && typeof p.then === "function") {
+              p.then(function () { fn(ctx); }).catch(function () {});
+              return;
+            }
+          }
+          fn(ctx);
+        } catch (e) {}
+      }
+
       // 小猫彩蛋：点击叫一下（轻柔合成猫叫 + 跳一下 + 冒出 meow~ 气泡）
       var cat = scene.querySelector("[data-hx-cat]");
       if (cat) {
-        var audioCtx = null;
         function playMeow() {
-          try {
-            var AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return;
-            if (!audioCtx) audioCtx = new AC();
-            if (audioCtx.state === "suspended") audioCtx.resume();
+          withAudio(function (audioCtx) {
             var now = audioCtx.currentTime;
 
             var osc = audioCtx.createOscillator();
@@ -211,8 +252,8 @@
             filter.Q.value = 1.6;
 
             gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.18, now + 0.045);
-            gain.gain.exponentialRampToValueAtTime(0.11, now + 0.22);
+            gain.gain.linearRampToValueAtTime(0.36, now + 0.045);
+            gain.gain.exponentialRampToValueAtTime(0.22, now + 0.22);
             gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.39);
 
             var g2 = audioCtx.createGain();
@@ -228,7 +269,7 @@
             osc2.start(now);
             osc.stop(now + 0.4);
             osc2.stop(now + 0.4);
-          } catch (e) {}
+          });
         }
 
         var meows = ["meow~", "miao~", "nya~", "meow!"];
@@ -364,51 +405,46 @@
       if (sleeperEl) {
         var wakeTimer = null;
         var sleeperPop = null;
-        var sleeperAudioCtx = null;
 
         function playSurpriseSound() {
-          try {
-            var AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return;
-            if (!sleeperAudioCtx) sleeperAudioCtx = new AC();
-            if (sleeperAudioCtx.state === "suspended") sleeperAudioCtx.resume();
-            var now = sleeperAudioCtx.currentTime;
+          withAudio(function (ctx) {
+            var now = ctx.currentTime;
 
             // 卡通惊讶上扬音效（主音快速上滑 + 轻快高音尾声）
-            var osc1 = sleeperAudioCtx.createOscillator();
-            var osc2 = sleeperAudioCtx.createOscillator();
-            var g1 = sleeperAudioCtx.createGain();
-            var g2 = sleeperAudioCtx.createGain();
+            var osc1 = ctx.createOscillator();
+            var osc2 = ctx.createOscillator();
+            var g1 = ctx.createGain();
+            var g2 = ctx.createGain();
 
             osc1.type = "triangle";
-            osc1.frequency.setValueAtTime(320, now);
-            osc1.frequency.exponentialRampToValueAtTime(790, now + 0.13);
-            osc1.frequency.exponentialRampToValueAtTime(640, now + 0.22);
+            osc1.frequency.setValueAtTime(340, now);
+            osc1.frequency.exponentialRampToValueAtTime(820, now + 0.13);
+            osc1.frequency.exponentialRampToValueAtTime(660, now + 0.22);
 
             g1.gain.setValueAtTime(0.001, now);
-            g1.gain.linearRampToValueAtTime(0.2, now + 0.025);
+            g1.gain.linearRampToValueAtTime(0.38, now + 0.025);
             g1.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
 
             osc2.type = "sine";
-            osc2.frequency.setValueAtTime(640, now + 0.06);
-            osc2.frequency.exponentialRampToValueAtTime(1180, now + 0.16);
-            osc2.frequency.exponentialRampToValueAtTime(980, now + 0.26);
+            osc2.frequency.setValueAtTime(680, now + 0.06);
+            osc2.frequency.exponentialRampToValueAtTime(1220, now + 0.16);
+            osc2.frequency.exponentialRampToValueAtTime(1000, now + 0.26);
 
             g2.gain.setValueAtTime(0.0001, now);
             g2.gain.setValueAtTime(0.001, now + 0.06);
-            g2.gain.linearRampToValueAtTime(0.11, now + 0.095);
+            g2.gain.linearRampToValueAtTime(0.22, now + 0.095);
             g2.gain.exponentialRampToValueAtTime(0.0008, now + 0.27);
 
             osc1.connect(g1);
-            g1.connect(sleeperAudioCtx.destination);
+            g1.connect(ctx.destination);
             osc2.connect(g2);
-            g2.connect(sleeperAudioCtx.destination);
+            g2.connect(ctx.destination);
 
             osc1.start(now);
             osc1.stop(now + 0.25);
             osc2.start(now + 0.06);
             osc2.stop(now + 0.28);
-          } catch (e) {}
+          });
         }
 
         function wakeSleeper(e) {
@@ -474,22 +510,17 @@
       // 茶几彩蛋：点击震碎地板（带屏幕震动 + 碎裂音效，再点一下复原）
       var tableEl = scene.querySelector("[data-hx-table]");
       if (tableEl) {
-        var crackAudioCtx = null;
         function playCrackSound() {
-          try {
-            var AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return;
-            if (!crackAudioCtx) crackAudioCtx = new AC();
-            if (crackAudioCtx.state === "suspended") crackAudioCtx.resume();
+          withAudio(function (crackAudioCtx) {
             var now = crackAudioCtx.currentTime;
 
             // 低频重击
             var osc = crackAudioCtx.createOscillator();
             var gain = crackAudioCtx.createGain();
             osc.type = "sine";
-            osc.frequency.setValueAtTime(125, now);
-            osc.frequency.exponentialRampToValueAtTime(34, now + 0.24);
-            gain.gain.setValueAtTime(0.35, now);
+            osc.frequency.setValueAtTime(135, now);
+            osc.frequency.exponentialRampToValueAtTime(42, now + 0.24);
+            gain.gain.setValueAtTime(0.48, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
             osc.connect(gain);
             gain.connect(crackAudioCtx.destination);
@@ -510,13 +541,13 @@
             filter.frequency.value = 1400;
             filter.Q.value = 1.1;
             var nGain = crackAudioCtx.createGain();
-            nGain.gain.setValueAtTime(0.22, now + 0.02);
+            nGain.gain.setValueAtTime(0.34, now + 0.02);
             nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
             noise.connect(filter);
             filter.connect(nGain);
             nGain.connect(crackAudioCtx.destination);
             noise.start(now + 0.02);
-          } catch (e) {}
+          });
         }
 
         var healTimer = null;
