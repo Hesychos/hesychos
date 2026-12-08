@@ -725,10 +725,16 @@
         btn.className = "hx-relock-btn";
         btn.textContent = "lock";
         btn.addEventListener("click", function () {
-          try { sessionStorage.removeItem("hx-st-pw"); } catch (e) {}
           window.location.reload();
         });
         bar.appendChild(btn);
+      }
+      // 离开页面或通过浏览器前进/后退缓存返回时自动重新落锁
+      if (!window.__hxStRelockBound) {
+        window.__hxStRelockBound = true;
+        window.addEventListener("pageshow", function (ev) {
+          if (ev.persisted) window.location.reload();
+        });
       }
       if (parent && location.pathname.indexOf("self-talking") !== -1) {
         initDiary(parent);
@@ -744,7 +750,6 @@
       if (submitBtn) submitBtn.disabled = true;
       try {
         var html = await decryptWith(pw);
-        try { sessionStorage.setItem("hx-st-pw", pw); } catch (e) {}
         mountUnlocked(html);
       } catch (e) {
         if (!silent) {
@@ -755,8 +760,6 @@
             card.classList.add("is-shake");
           }
           input.select();
-        } else {
-          try { sessionStorage.removeItem("hx-st-pw"); } catch (err) {}
         }
       } finally {
         if (submitBtn) submitBtn.disabled = false;
@@ -769,14 +772,9 @@
       tryUnlock(input.value, false);
     });
 
-    // 同一会话内已解锁过则自动解锁
-    var saved = "";
-    try { saved = sessionStorage.getItem("hx-st-pw") || ""; } catch (e) {}
-    if (saved) {
-      tryUnlock(saved, true);
-    } else {
-      input.focus();
-    }
+    // 清除历史缓存，每次进入 Self-talking 都保持落锁并要求重新输入密码
+    try { sessionStorage.removeItem("hx-st-pw"); } catch (e) {}
+    input.focus();
   }
 
   function initDiary(articleEl) {
