@@ -40,7 +40,24 @@ body:has(.hx-home) .md-sidebar {
   color: var(--hx-ink);
   font-family: var(--hx-font-ui);
   outline: none;
+  -webkit-tap-highlight-color: transparent;
   transition: background 0.3s ease, color 0.3s ease;
+}
+
+.hx-home a,
+.hx-home button,
+.hx-home [role="button"],
+.hx-scene svg,
+.hx-scene svg * {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hx-scene a:focus,
+.hx-scene [role="button"]:focus {
+  outline: none;
 }
 
 [data-md-color-scheme="slate"] .hx-home {
