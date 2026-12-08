@@ -3,7 +3,6 @@
 {% block site_nav %}
   {{ super() }}
   {% if not (page and page.is_homepage) %}
-    {% set home_url = (nav.homepage.url | url) if (nav and nav.homepage) else (base_url ~ "/") %}
     {% set ns = namespace(parent_url="", parent_title="") %}
     {% for sec in nav.items %}
       {% if sec.active and not (sec.is_page and sec.is_homepage) %}
@@ -14,21 +13,19 @@
         {% endif %}
       {% endif %}
     {% endfor %}
-    {% set back_href = (ns.parent_url | url) if ns.parent_url else (home_url ~ "#room") %}
-    {% set back_label = ("back to " ~ ns.parent_title) if ns.parent_url else "back home" %}
-    {% set back_text = "←" if ns.parent_url else "HOME" %}
-    <div class="hx-side-back" id="hx-side-back">
-      <a class="hx-back-room{% if not ns.parent_url %} hx-back-room--home{% endif %}" href="{{ back_href }}" title="{{ back_label }}" aria-label="{{ back_label }}">
-        <span class="hx-back-arrow" aria-hidden="true">{{ back_text }}</span>
-      </a>
-    </div>
-    <script>(function(){var b=document.getElementById("hx-side-back"),s=document.querySelector(".md-sidebar--primary .md-sidebar__inner");if(b&&s)s.prepend(b);})();</script>
+    {% if ns.parent_url %}
+      <div class="hx-side-back" id="hx-side-back">
+        <a class="hx-back-room" href="{{ ns.parent_url | url }}" title="back to {{ ns.parent_title }}" aria-label="back to {{ ns.parent_title }}">
+          <span class="hx-back-arrow" aria-hidden="true">←</span>
+        </a>
+      </div>
+      <script>(function(){var b=document.getElementById("hx-side-back"),s=document.querySelector(".md-sidebar--primary .md-sidebar__inner");if(b&&s)s.prepend(b);})();</script>
+    {% endif %}
   {% endif %}
 {% endblock %}
 
 {% block content %}
   {% if not (page and page.is_homepage) %}
-    {% set home_url = (nav.homepage.url | url) if (nav and nav.homepage) else (base_url ~ "/") %}
     {% set ns = namespace(parent_url="", parent_title="") %}
     {% for sec in nav.items %}
       {% if sec.active and not (sec.is_page and sec.is_homepage) %}
@@ -39,49 +36,13 @@
         {% endif %}
       {% endif %}
     {% endfor %}
-    {% set back_href = (ns.parent_url | url) if ns.parent_url else (home_url ~ "#room") %}
-    {% set back_label = ("back to " ~ ns.parent_title) if ns.parent_url else "back home" %}
-    {% set back_text = "←" if ns.parent_url else "HOME" %}
     <div class="hx-page-bar">
-      <a class="hx-back-room{% if not ns.parent_url %} hx-back-room--home{% endif %}" href="{{ back_href }}" title="{{ back_label }}" aria-label="{{ back_label }}">
-        <span class="hx-back-arrow" aria-hidden="true">{{ back_text }}</span>
-      </a>
+      {% if ns.parent_url %}
+        <a class="hx-back-room" href="{{ ns.parent_url | url }}" title="back to {{ ns.parent_title }}" aria-label="back to {{ ns.parent_title }}">
+          <span class="hx-back-arrow" aria-hidden="true">←</span>
+        </a>
+      {% endif %}
     </div>
   {% endif %}
   {{ super() }}
-{% endblock %}
-
-{% block container %}
-  {{ super() }}
-  {% if not (page and page.is_homepage) %}
-    {% set home_url = (nav.homepage.url | url) if (nav and nav.homepage) else (base_url ~ "/") %}
-    <div class="hx-dock" data-hx-dock>
-      <button class="hx-dock-tab" type="button" data-hx-dock-open aria-expanded="false" aria-controls="hx-dock-panel" aria-label="expand column navigation">
-        <span class="hx-dock-icon" aria-hidden="true">☰</span>
-        <span class="hx-dock-label">column</span>
-      </button>
-      <div class="hx-dock-backdrop" data-hx-dock-close aria-hidden="true"></div>
-      <aside id="hx-dock-panel" class="hx-dock-panel" aria-label="column navigation" aria-hidden="true">
-        <div class="hx-dock-head">
-          <span class="hx-dock-title">column</span>
-          <button class="hx-dock-close" type="button" data-hx-dock-close aria-label="close column navigation">×</button>
-        </div>
-        <a class="hx-dock-home" href="{{ home_url }}#room">HOME</a>
-        <nav class="hx-dock-nav" aria-label="大栏目导览">
-          <ul class="hx-dock-list">
-            {% for item in nav.items %}
-              {% if not (item.is_page and item.is_homepage) %}
-                {% set target = item.url or (item.children[0].url if item.children else "") %}
-                {% if target %}
-                  <li class="hx-dock-item{% if item.active %} is-active{% endif %}">
-                    <a class="hx-dock-link" href="{{ target | url }}">{{ item.title }}</a>
-                  </li>
-                {% endif %}
-              {% endif %}
-            {% endfor %}
-          </ul>
-        </nav>
-      </aside>
-    </div>
-  {% endif %}
 {% endblock %}

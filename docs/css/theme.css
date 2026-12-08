@@ -183,9 +183,17 @@
   font-family: var(--hx-font-ui);
 }
 
+.hx-page-bar:not(:has(.hx-back-room)):not(:has(.hx-relock-btn)) {
+  display: none;
+}
+
+.hx-page-bar:not(:has(.hx-back-room)):has(.hx-relock-btn) {
+  justify-content: flex-end;
+}
+
 @media screen and (min-width: 76.25em) {
-  /* 预先为返回键留出固定高度，避免切换页面时左侧栏目列表上下跳动闪动 */
-  .md-sidebar--primary .md-sidebar__inner {
+  /* 有子页面返回上一级按钮时才在左侧栏顶部留出位置 */
+  .md-sidebar--primary .md-sidebar__inner:has(.hx-side-back) {
     position: relative;
     padding-top: 2.35rem;
   }
