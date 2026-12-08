@@ -396,7 +396,7 @@ body:has(.hx-home) .md-sidebar {
   width: min(100%, 1200px, calc((100svh - 150px) * 1.385));
 }
 
-.hx-scene svg {
+.hx-scene > svg {
   display: block;
   width: 100%;
   height: auto;
@@ -741,11 +741,11 @@ body:has(.hx-home) .md-sidebar {
   opacity: 0;
 }
 
-.hx-scene svg {
+.hx-scene > svg {
   transition: filter 0.35s ease;
 }
 
-.hx-scene.is-dim svg {
+.hx-scene.is-dim > svg {
   filter: brightness(0.76);
 }
 
@@ -790,9 +790,9 @@ body:has(.hx-home) .md-sidebar {
   position: absolute;
   z-index: 13;
   max-width: min(82vw, 290px);
-  padding: 6px 14px 7px;
+  padding: 7px 15px 8px;
   border: 2.2px solid var(--hx-ink);
-  border-radius: 22px 17px 21px 16px / 17px 21px 16px 20px;
+  border-radius: 26px 20px 24px 19px / 20px 24px 19px 23px;
   background: var(--hx-bg);
   color: var(--hx-ink);
   font-family: var(--hx-font-ui);
@@ -801,7 +801,7 @@ body:has(.hx-home) .md-sidebar {
   line-height: 1.25;
   text-align: center;
   pointer-events: none;
-  box-shadow: 1.5px 2px 0 color-mix(in srgb, var(--hx-ink) 28%, transparent);
+  box-shadow: 1.5px 2px 0 color-mix(in srgb, var(--hx-ink) 26%, transparent);
   transform-origin: calc(50% + var(--tail-x, 0px)) 100%;
   transform: translate(-50%, -100%);
   animation: hx-sleeper-pop-in 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -811,28 +811,27 @@ body:has(.hx-home) .md-sidebar {
   background: linear-gradient(transparent 62%, var(--hx-hl) 62%);
 }
 
-.hx-sleeper-tail {
+.hx-sleeper-dot {
   position: absolute;
   left: calc(50% + var(--tail-x, 0px));
-  bottom: -11px;
-  width: 18px;
-  height: 13px;
-  transform: translateX(-50%);
-  overflow: visible;
+  border: 2px solid var(--hx-ink);
+  border-radius: 55% 48% 52% 46% / 48% 54% 46% 52%;
+  background: var(--hx-bg);
   pointer-events: none;
 }
 
-.hx-sleeper-tail path.tail-fill {
-  fill: var(--hx-bg);
-  stroke: none;
+.hx-sleeper-dot--lg {
+  bottom: -11px;
+  width: 9px;
+  height: 8px;
+  transform: translateX(-50%);
 }
 
-.hx-sleeper-tail path.tail-stroke {
-  fill: none;
-  stroke: var(--hx-ink);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.hx-sleeper-dot--sm {
+  bottom: -19px;
+  width: 6px;
+  height: 5.5px;
+  transform: translateX(-85%);
 }
 
 @keyframes hx-sleeper-pop-in {

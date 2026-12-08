@@ -496,17 +496,15 @@
           pop.className = "hx-sleeper-pop";
           pop.innerHTML =
             "You interrupted <b>Mike Panhh's</b> sweet sleep!" +
-            '<svg class="hx-sleeper-tail" viewBox="0 0 18 13" aria-hidden="true">' +
-            '<path class="tail-fill" d="M2 0 L9 11 L16 0 Z"/>' +
-            '<path class="tail-stroke" d="M2 1 Q5 6 9 11 Q12 6 16 1"/>' +
-            "</svg>";
+            '<span class="hx-sleeper-dot hx-sleeper-dot--lg" aria-hidden="true"></span>' +
+            '<span class="hx-sleeper-dot hx-sleeper-dot--sm" aria-hidden="true"></span>';
 
           var halfLimit = Math.min(r.width * 0.44, 140);
           var clampedLeft = Math.max(halfLimit, Math.min(r.width - halfLimit, headX));
           var tailOffset = Math.max(-76, Math.min(76, headX - clampedLeft));
           pop.style.setProperty("--tail-x", tailOffset.toFixed(1) + "px");
           pop.style.left = clampedLeft.toFixed(1) + "px";
-          pop.style.top = (headTop - 16).toFixed(1) + "px";
+          pop.style.top = (headTop - 22).toFixed(1) + "px";
           scene.appendChild(pop);
           sleeperPop = pop;
 
