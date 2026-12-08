@@ -13,6 +13,21 @@
     var tip = root.querySelector("[data-hx-tip]");
     var themeBtn = root.querySelector("[data-hx-theme]");
     var replayBtn = root.querySelector("[data-hx-replay]");
+    var roomSvg = root.querySelector("[data-hx-room-svg]");
+
+    // 移动端竖屏切换更狭长紧凑的房间 viewBox，桌面端保持原宽幅比例
+    if (roomSvg && window.matchMedia) {
+      var mobileMq = window.matchMedia("(max-width: 720px)");
+      function syncRoomViewBox() {
+        roomSvg.setAttribute("viewBox", mobileMq.matches ? "70 -135 760 860" : "0 0 900 650");
+      }
+      syncRoomViewBox();
+      if (mobileMq.addEventListener) {
+        mobileMq.addEventListener("change", syncRoomViewBox);
+      } else if (mobileMq.addListener) {
+        mobileMq.addListener(syncRoomViewBox);
+      }
+    }
 
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var timers = [];

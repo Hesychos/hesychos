@@ -386,6 +386,11 @@ body:has(.hx-home) .md-sidebar {
   overflow: visible;
 }
 
+.hx-shell-mobile,
+.hx-lamp-cord-m {
+  display: none;
+}
+
 .hx-scene .ln {
   fill: none;
   stroke: var(--hx-ink);
@@ -893,6 +898,42 @@ body:has(.hx-home) .md-sidebar {
 
   .hx-welcome {
     font-size: clamp(24px, 7vw, 40px);
+  }
+
+  /* 手机端室内空间：上下更狭长、左右更紧凑，贴合竖屏比例 */
+  .hx-room {
+    padding: 54px 2.5vw 2.5vh;
+  }
+
+  .hx-scene {
+    width: min(100%, 520px, calc((100svh - 118px) * 0.884));
+  }
+
+  .hx-shell-desktop {
+    display: none;
+  }
+
+  .hx-shell-mobile,
+  .hx-lamp-cord-m {
+    display: inline;
+  }
+
+  .hx-m-window { transform: translate(24px, -35px); }
+  .hx-m-frame { transform: translateY(-48px); }
+  .hx-m-clock { transform: translateY(-48px); }
+  .hx-m-lamp { transform: translateY(-52px); }
+  .hx-scene .lamp { transform-origin: 450px 20px; }
+  .hx-m-speaker { transform: translate(24px, 52px); }
+  .hx-m-desk { transform: translate(-22px, 48px); }
+  .hx-m-table { transform: translateY(46px); }
+  .hx-m-cracks { transform: translateY(46px); }
+  .hx-m-trash { transform: translateY(60px); }
+  .hx-m-cat { transform: translateY(65px); }
+  .hx-m-flower { transform: translate(22px, 62px); }
+
+  .hx-cap {
+    margin-top: 10px;
+    font-size: clamp(18px, 4.8vw, 24px);
   }
 }
 
