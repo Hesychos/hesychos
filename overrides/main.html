@@ -45,4 +45,34 @@
     </div>
   {% endif %}
   {{ super() }}
+  {% if not (page and page.is_homepage) %}
+    {% set ns_sub = namespace(items=[]) %}
+    {% for sec in nav.items %}
+      {% if sec.active and not (sec.is_page and sec.is_homepage) and sec.children %}
+        {% set sec_url = sec.url or (sec.children[0].url if sec.children else "") %}
+        {% if sec_url == page.url %}
+          {% for ch in sec.children %}
+            {% set ch_url = ch.url or (ch.children[0].url if ch.children else "") %}
+            {% if ch_url and ch_url != page.url %}
+              {% set ns_sub.items = ns_sub.items + [{"title": ch.title, "url": ch_url}] %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+    {% if ns_sub.items %}
+      <nav class="hx-subnav" aria-label="小栏目导览">
+        <ul class="hx-subnav-list">
+          {% for item in ns_sub.items %}
+            <li class="hx-subnav-item">
+              <a class="hx-subnav-link" href="{{ item.url | url }}">
+                <span class="hx-subnav-title">{{ item.title }}</span>
+                <span class="hx-subnav-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+  {% endif %}
 {% endblock %}
