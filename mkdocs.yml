@@ -82,7 +82,7 @@ nav:
       - 第一篇笔记: study/hello.md
   - AI:
       - ai/index.md
-      - 乱七八糟小尝试:
+      - AI 实践探索:
           - ai/experiments/index.md
       - 问题-解决-总结:
           - ai/troubleshooting/index.md
@@ -100,7 +100,7 @@ nav:
           - art/music/index.md
       - 书法:
           - art/calligraphy/index.md
-      - 审美坤累！:
+      - 视觉与设计作品:
           - art/aesthetics/index.md
   - Media:
       - media/index.md

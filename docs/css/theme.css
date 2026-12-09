@@ -26,8 +26,8 @@
   --md-accent-fg-color--transparent: rgba(255, 210, 63, 0.18);
   --md-typeset-a-color: #8A6400;
   --md-code-bg-color: var(--hx-soft-light);
-  --md-footer-bg-color: var(--hx-soft-light);
-  --md-footer-bg-color--dark: #D8D8D0;
+  --md-footer-bg-color: #EAEAE2;
+  --md-footer-bg-color--dark: #E3E3DA;
   --md-footer-fg-color: var(--hx-ink-light);
   --md-footer-fg-color--light: rgba(27, 27, 27, 0.6);
   --md-footer-fg-color--lighter: rgba(27, 27, 27, 0.4);
@@ -1137,4 +1137,59 @@
   margin: 0;
   color: var(--md-default-fg-color--light);
   font-size: 0.88rem;
+}
+
+/* ========= 桌面端排版修正 & 作品集画廊卡片 ========= */
+html,
+body {
+  background-color: var(--md-default-bg-color);
+  overflow-x: clip;
+}
+
+.md-grid {
+  margin-inline: auto;
+}
+
+.md-footer-meta__inner {
+  padding-right: 3.5rem;
+}
+
+.hx-portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.15rem;
+  margin: 1rem 0 1.8rem;
+}
+
+.hx-portfolio-card {
+  margin: 0;
+  padding: 0.6rem;
+  border: 1.6px solid color-mix(in srgb, var(--md-default-fg-color) 22%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--md-default-fg-color) 2%, var(--md-default-bg-color));
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.hx-portfolio-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--md-default-fg-color) 55%, transparent);
+}
+
+.hx-portfolio-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--md-default-fg-color) 10%, transparent);
+}
+
+.hx-portfolio-card figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+}
+
+.hx-portfolio-card figcaption strong {
+  color: var(--md-default-fg-color);
 }
