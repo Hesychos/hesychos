@@ -286,6 +286,7 @@ def _extract_terms(md_text: str) -> Counter:
     md_text = MD_CODE_RE.sub(" ", md_text)
     md_text = MD_ATTR_RE.sub(" ", md_text)
     md_text = MD_LINK_RE.sub(r" \1 ", md_text)
+    md_text = re.sub(r"<[^>]+>", " ", md_text)
 
     # Boost headings, bold/mark phrases, and quoted titles (《...》 / 「...」)
     boosted: list[str] = []

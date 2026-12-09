@@ -102,6 +102,9 @@ nav:
           - art/calligraphy/index.md
       - 视觉与设计作品:
           - art/aesthetics/index.md
+          - 01｜「心瞳」创赛视觉提案: art/aesthetics/xintong-visual-proposal.md
+          - 02｜数据可视化与调研图表: art/aesthetics/data-visualization.md
+          - 03｜原创交互视觉空间: art/aesthetics/hesychos-interactive-space.md
   - Media:
       - media/index.md
       - 动漫:
