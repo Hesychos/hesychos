@@ -540,11 +540,10 @@ def inject_note_dates() -> int:
 
 
 def main() -> None:
-    cloud_count = inject_wordclouds()
     date_count = inject_note_dates()
     password = load_password()
     if not TARGET_DIR.exists():
-        print(f"Done. Injected {cloud_count} word cloud(s), {date_count} note date(s). No self-talking directory found.")
+        print(f"Done. Injected {date_count} note date(s). No self-talking directory found.")
         return
 
     count = 0
@@ -554,7 +553,7 @@ def main() -> None:
             print(f"Encrypted: {html_file.relative_to(ROOT)}")
 
     removed = strip_search_index()
-    print(f"Done. Injected {cloud_count} word cloud(s), {date_count} note date(s); encrypted {count} page(s); removed {removed} search entry(s).")
+    print(f"Done. Injected {date_count} note date(s); encrypted {count} page(s); removed {removed} search entry(s).")
 
 
 if __name__ == "__main__":
