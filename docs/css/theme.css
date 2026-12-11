@@ -1225,18 +1225,20 @@ body {
   color: var(--md-default-fg-color--light);
 }
 
-/* ========= 笔记底部：记录时间 & 修改时间 ========= */
+/* ========= 笔记标题下方：记录时间 & 修改时间 ========= */
 .hx-note-dates {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 0.65rem;
-  margin-top: 2.6rem;
-  padding-top: 0.9rem;
-  border-top: 1.5px dashed color-mix(in srgb, var(--md-default-fg-color) 20%, transparent);
+  gap: 0.3rem 0.65rem;
+  margin: 0 0 1.35rem;
   color: var(--md-default-fg-color--light);
   font-size: 0.78rem;
   line-height: 1.5;
+}
+
+.md-typeset h1 + .hx-note-dates {
+  margin-top: -0.75rem;
 }
 
 .hx-date-item {

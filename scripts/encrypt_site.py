@@ -512,16 +512,28 @@ def inject_note_dates() -> int:
             continue
 
         (c_date, c_full), (u_date, u_full) = _get_note_dates(md_file)
-        footer_html = (
-            '\n<footer class="hx-note-dates" data-hx-dates aria-label="笔记时间">'
+        modified_html = ""
+        if u_date != c_date:
+            modified_html = (
+                '<span class="hx-date-sep" aria-hidden="true">·</span>'
+                f'<span class="hx-date-item" title="修改时间：{u_full}">'
+                f'{edit_svg}<span>修改于 <time datetime="{u_full}">{u_date}</time></span></span>'
+            )
+        dates_html = (
+            '\n<div class="hx-note-dates" data-hx-dates aria-label="笔记时间">'
             f'<span class="hx-date-item" title="记录时间：{c_full}">'
             f'{cal_svg}<span>记录于 <time datetime="{c_full}">{c_date}</time></span></span>'
-            '<span class="hx-date-sep" aria-hidden="true">·</span>'
-            f'<span class="hx-date-item" title="修改时间：{u_full}">'
-            f'{edit_svg}<span>修改于 <time datetime="{u_full}">{u_date}</time></span></span>'
-            '</footer>\n'
+            f'{modified_html}'
+            '</div>\n'
         )
-        out = src[: m.end(2)] + footer_html + src[m.end(2) :]
+        article_body = m.group(2)
+        h1_m = re.search(r"<h1\b[^>]*>.*?</h1>", article_body, re.I | re.S)
+        if h1_m:
+            insert_pos = m.start(2) + h1_m.end()
+        else:
+            bar_m = re.search(r'<div class="hx-page-bar">.*?</div>', article_body, re.I | re.S)
+            insert_pos = m.start(2) + (bar_m.end() if bar_m else 0)
+        out = src[:insert_pos] + dates_html + src[insert_pos:]
         site_html.write_text(out, encoding="utf-8")
         injected += 1
     return injected
