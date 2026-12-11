@@ -13,8 +13,10 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -378,11 +380,159 @@ def inject_wordclouds() -> int:
     return injected
 
 
+TZ_CN = timezone(timedelta(hours=8))
+
+
+def _fmt_dt(dt: datetime) -> tuple[str, str]:
+    local = dt.astimezone(TZ_CN)
+    return local.strftime("%Y-%m-%d"), local.strftime("%Y-%m-%d %H:%M")
+
+
+def _parse_iso_or_date(val: str) -> tuple[str, str] | None:
+    s = val.strip().strip("\"'")
+    if not s:
+        return None
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=TZ_CN)
+        return _fmt_dt(dt)
+    except ValueError:
+        pass
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})(?:\s+(\d{2}:\d{2}))?", s)
+    if m:
+        d = m.group(1)
+        t = f"{d} {m.group(2)}" if m.group(2) else d
+        return d, t
+    return None
+
+
+def _get_note_dates(md_path: Path) -> tuple[tuple[str, str], tuple[str, str]]:
+    """Return ((created_date, created_full), (updated_date, updated_full)) using frontmatter -> git history -> mtime."""
+    fm_created = None
+    fm_updated = None
+    txt = md_path.read_text(encoding="utf-8", errors="ignore")
+    if txt.startswith("---"):
+        end = txt.find("---", 3)
+        if end != -1:
+            fm = txt[3:end]
+            for line in fm.splitlines():
+                m = re.match(r"^\s*(date|created|updated)\s*:\s*(.+?)\s*$", line, re.I)
+                if not m:
+                    continue
+                key = m.group(1).lower()
+                parsed = _parse_iso_or_date(m.group(2))
+                if not parsed:
+                    continue
+                if key in ("date", "created") and fm_created is None:
+                    fm_created = parsed
+                elif key == "updated" and fm_updated is None:
+                    fm_updated = parsed
+
+    rel_posix = md_path.relative_to(ROOT).as_posix()
+    git_dates: list[tuple[str, str]] = []
+    try:
+        res = subprocess.run(
+            ["git", "log", "--follow", "--format=%aI", "--", rel_posix],
+            cwd=str(ROOT),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=5,
+        )
+        if res.returncode == 0:
+            for line in res.stdout.splitlines():
+                p = _parse_iso_or_date(line)
+                if p:
+                    git_dates.append(p)
+    except Exception:
+        pass
+
+    mtime_pair = _fmt_dt(datetime.fromtimestamp(md_path.stat().st_mtime, tz=TZ_CN))
+
+    is_dirty = False
+    try:
+        st = subprocess.run(
+            ["git", "status", "--porcelain", "--", rel_posix],
+            cwd=str(ROOT),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=5,
+        )
+        is_dirty = bool(st.stdout.strip())
+    except Exception:
+        pass
+
+    if git_dates:
+        created = fm_created or git_dates[-1]
+        updated = fm_updated or (mtime_pair if is_dirty else git_dates[0])
+    else:
+        created = fm_created or mtime_pair
+        updated = fm_updated or mtime_pair
+
+    return created, updated
+
+
+def inject_note_dates() -> int:
+    """Inject created/updated date footer into every note page (excluding index.md and self-talking)."""
+    if not DOCS_DIR.exists() or not SITE_DIR.exists():
+        return 0
+
+    cal_svg = (
+        '<svg class="hx-date-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">'
+        '<rect x="2" y="3.2" width="12" height="10.8" rx="2"/>'
+        '<path d="M5 1.8V4.2M11 1.8V4.2M2 6.6H14"/>'
+        '</svg>'
+    )
+    edit_svg = (
+        '<svg class="hx-date-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">'
+        '<circle cx="8" cy="8" r="6"/>'
+        '<path d="M8 4.6V8.2L10.4 9.8"/>'
+        '</svg>'
+    )
+
+    injected = 0
+    for md_file in sorted(DOCS_DIR.rglob("*.md")):
+        if md_file.name == "index.md":
+            continue
+        rel = md_file.relative_to(DOCS_DIR)
+        if not rel.parts or rel.parts[0] == "self-talking":
+            continue
+
+        site_html = SITE_DIR / rel.with_suffix("") / "index.html"
+        if not site_html.exists():
+            continue
+
+        src = site_html.read_text(encoding="utf-8")
+        if "data-hx-dates" in src:
+            continue
+        m = ARTICLE_RE.search(src)
+        if not m:
+            continue
+
+        (c_date, c_full), (u_date, u_full) = _get_note_dates(md_file)
+        footer_html = (
+            '\n<footer class="hx-note-dates" data-hx-dates aria-label="笔记时间">'
+            f'<span class="hx-date-item" title="记录时间：{c_full}">'
+            f'{cal_svg}<span>记录于 <time datetime="{c_full}">{c_date}</time></span></span>'
+            '<span class="hx-date-sep" aria-hidden="true">·</span>'
+            f'<span class="hx-date-item" title="修改时间：{u_full}">'
+            f'{edit_svg}<span>修改于 <time datetime="{u_full}">{u_date}</time></span></span>'
+            '</footer>\n'
+        )
+        out = src[: m.end(2)] + footer_html + src[m.end(2) :]
+        site_html.write_text(out, encoding="utf-8")
+        injected += 1
+    return injected
+
+
 def main() -> None:
     cloud_count = inject_wordclouds()
+    date_count = inject_note_dates()
     password = load_password()
     if not TARGET_DIR.exists():
-        print(f"Done. Injected {cloud_count} word cloud(s). No self-talking directory found.")
+        print(f"Done. Injected {cloud_count} word cloud(s), {date_count} note date(s). No self-talking directory found.")
         return
 
     count = 0
@@ -392,7 +542,7 @@ def main() -> None:
             print(f"Encrypted: {html_file.relative_to(ROOT)}")
 
     removed = strip_search_index()
-    print(f"Done. Injected {cloud_count} word cloud(s); encrypted {count} page(s); removed {removed} search entry(s).")
+    print(f"Done. Injected {cloud_count} word cloud(s), {date_count} note date(s); encrypted {count} page(s); removed {removed} search entry(s).")
 
 
 if __name__ == "__main__":

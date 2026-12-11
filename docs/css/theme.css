@@ -1224,3 +1224,41 @@ body {
   line-height: 1.55;
   color: var(--md-default-fg-color--light);
 }
+
+/* ========= 笔记底部：记录时间 & 修改时间 ========= */
+.hx-note-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  margin-top: 2.6rem;
+  padding-top: 0.9rem;
+  border-top: 1.5px dashed color-mix(in srgb, var(--md-default-fg-color) 20%, transparent);
+  color: var(--md-default-fg-color--light);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.hx-date-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.hx-date-icon {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.78;
+}
+
+.hx-date-sep {
+  opacity: 0.45;
+}
+
+.hx-note-dates time {
+  font-variant-numeric: tabular-nums;
+}
