@@ -6,4 +6,6 @@ __pycache__/
 .hx-secret
 .DS_Store
 Thumbs.db
+docs/.obsidian/
+
 
