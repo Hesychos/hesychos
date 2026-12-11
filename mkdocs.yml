@@ -115,6 +115,10 @@ nav:
           - media/movies/index.md
       - 音乐:
           - media/music/index.md
+          - KPOP: media/music/kpop.md
+          - JPOP: media/music/jpop.md
+          - 华语: media/music/chinese.md
+          - 欧美: media/music/west.md
       - 游戏:
           - media/games/index.md
   - Inspiration:
