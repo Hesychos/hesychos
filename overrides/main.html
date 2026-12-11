@@ -27,19 +27,24 @@
 {% block content %}
   {% if not (page and page.is_homepage) %}
     {% set ns = namespace(parent_url="", parent_title="", sub_items=[]) %}
-    {% for sec in nav.items %}
-      {% if sec.active and not (sec.is_page and sec.is_homepage) %}
-        {% set sec_url = sec.url or (sec.children[0].url if sec.children else "") %}
-        {% if sec_url and sec_url != page.url %}
-          {% set ns.parent_url = sec_url %}
-          {% set ns.parent_title = sec.title %}
-        {% elif sec.children %}
-          {% for child in sec.children %}
-            {% set c_url = child.url or (child.children[0].url if child.children else "") %}
-            {% if c_url and c_url != page.url %}
-              {% set ns.sub_items = ns.sub_items + [{"title": child.title, "url": c_url}] %}
+    {% for item in nav.items recursive %}
+      {% if item.active and not (item.is_page and item.is_homepage) %}
+        {% set item_url = item.url or (item.children[0].url if item.children else "") %}
+        {% if item.children %}
+          {% if item_url == page.url %}
+            {% for child in item.children %}
+              {% set c_url = child.url or (child.children[0].url if child.children else "") %}
+              {% if c_url and c_url != page.url %}
+                {% set ns.sub_items = ns.sub_items + [{"title": child.title, "url": c_url}] %}
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            {% if item_url %}
+              {% set ns.parent_url = item_url %}
+              {% set ns.parent_title = item.title %}
             {% endif %}
-          {% endfor %}
+            {{ loop(item.children) }}
+          {% endif %}
         {% endif %}
       {% endif %}
     {% endfor %}
