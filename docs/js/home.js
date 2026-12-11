@@ -1337,6 +1337,15 @@
       });
     }
 
+    // 桌面端顶部横向大栏目标签栏里的 Home：直接返回房子内部（#room）
+    var tabLinks = document.querySelectorAll(".md-tabs__link");
+    tabLinks.forEach(function (a) {
+      if ((a.textContent || "").trim().toLowerCase() === "home") {
+        var base = a.getAttribute("href") || "./";
+        a.setAttribute("href", base.split("#")[0] + "#room");
+      }
+    });
+
     // 桌面端顶部页眉里的 Hesychos 标题：点击也返回首页房子外观（与左侧小屋图标一致）
     var headerLogo = document.querySelector(".md-header a.md-logo");
     var headerTitle = document.querySelector(".md-header__title");
