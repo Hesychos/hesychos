@@ -22,7 +22,6 @@ theme:
     - navigation.indexes
     - navigation.top
     - navigation.tabs
-    - navigation.footer
     - content.code.copy
     - search.highlight
     - toc.follow

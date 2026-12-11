@@ -108,9 +108,8 @@
   color: var(--md-accent-fg-color);
 }
 
-/* ========= 全站非正文 UI 字体：与封面手写风保持一致 ========= */
+/* ========= 全站非正文 UI 字体：与封面手写风保持一致（顶栏大栏目使用清晰正常字体） ========= */
 .md-header,
-.md-tabs,
 .md-nav,
 .md-search,
 .md-search__input,
@@ -135,10 +134,20 @@
   font-size: 1.15em;
 }
 
+.md-tabs,
 .md-tabs__link {
-  font-size: 0.92rem;
+  font-family: var(--md-text-font-family), "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+.md-tabs__link {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.md-tabs__item--active .md-tabs__link,
+.md-tabs__link--active {
   font-weight: 700;
-  letter-spacing: 0.01em;
 }
 
 .md-nav {
