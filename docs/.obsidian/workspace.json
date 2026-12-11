@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "ai/experiments/Games.md",
+                "file": "ai/experiments/games.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Games"
+              "title": "games"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "ai/experiments/Games.md",
+                "file": "ai/experiments/games.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "ai/experiments/Games.md",
+                "file": "ai/experiments/games.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "ai/experiments/Games.md",
+                "file": "ai/experiments/games.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -191,7 +191,7 @@
   "active": "89183bde2250e1ec",
   "lastOpenFiles": [
     "ai/experiments/games/links.md",
-    "ai/experiments/Games.md",
+    "ai/experiments/games.md",
     "ai/experiments/games/index.md",
     "ai/experiments/games/list.md",
     "assets/images/Pasted image 20261211113736.png",

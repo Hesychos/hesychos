@@ -84,7 +84,7 @@ nav:
       - ai/index.md
       - AI 实践探索:
           - ai/experiments/index.md
-          - Games: ai/experiments/Games.md
+          - Games: ai/experiments/games.md
       - 问题-解决-总结:
           - ai/troubleshooting/index.md
   - Reading:
