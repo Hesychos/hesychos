@@ -1337,7 +1337,7 @@
       });
     }
 
-    // 桌面端顶部横向大栏目标签栏里的 Home：直接返回房子内部（#room）
+    // 桌面端 & 手机端顶部横向大栏目标签栏里的 Home：直接返回房子内部（#room）
     var tabLinks = document.querySelectorAll(".md-tabs__link");
     tabLinks.forEach(function (a) {
       if ((a.textContent || "").trim().toLowerCase() === "home") {
@@ -1345,6 +1345,14 @@
         a.setAttribute("href", base.split("#")[0] + "#room");
       }
     });
+
+    // 手机端自动把当前选中的顶部大栏目标签滚入视野居中位置
+    var activeTab = document.querySelector(".md-tabs__link--active, .md-tabs__item--active .md-tabs__link");
+    if (activeTab && window.innerWidth < 1220 && activeTab.scrollIntoView) {
+      try {
+        activeTab.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" });
+      } catch (e) {}
+    }
 
     // 桌面端顶部页眉里的 Hesychos 标题：点击也返回首页房子外观（与左侧小屋图标一致）
     var headerLogo = document.querySelector(".md-header a.md-logo");

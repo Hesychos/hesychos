@@ -97,6 +97,51 @@
   box-shadow: inset 0 -2px 0 var(--hx-pop);
 }
 
+/* 手机端 / 窄屏同样在顶部展示第一级大栏目横向标签栏（可左右滑动） */
+@media screen and (max-width: 76.2344em) {
+  body:not(:has(.hx-home)) .md-tabs {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  body:not(:has(.hx-home)) .md-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  body:not(:has(.hx-home)) .md-tabs__inner {
+    margin: 0;
+    padding: 0 0.75rem;
+  }
+
+  body:not(:has(.hx-home)) .md-tabs__list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1.05rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+  }
+
+  body:not(:has(.hx-home)) .md-tabs__item {
+    flex: 0 0 auto;
+    height: 2.3rem;
+    padding: 0;
+  }
+
+  body:not(:has(.hx-home)) .md-tabs__link {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    margin-top: 0;
+    padding: 0 0.1rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+}
+
 /* 代码块复制按钮提高对比度 */
 .md-typeset .md-clipboard,
 .md-typeset .md-code__button {
