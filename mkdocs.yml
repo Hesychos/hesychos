@@ -81,6 +81,7 @@ nav:
   - Study:
       - study/index.md
       - 第一篇笔记: study/hello.md
+      - 杂七杂八小知识: study/debris/杂七杂八小知识.md
   - AI:
       - ai/index.md
       - AI 实践探索:
@@ -107,10 +108,10 @@ nav:
       - media/index.md
       - 动漫:
           - media/anime/index.md
-          - 夏日重现: media/anime/summerreappear.md
+          - 夏日重现: media/anime/夏日重现.md
       - 电影:
           - media/movies/index.md
-          - 《今夜,就算这份爱恋从世界上消失》: media/movies/jyjszfalcsjsxs.md
+          - 《今夜,就算这份爱恋从世界上消失》: media/movies/今夜，就算这份爱恋从世界上消失.md
       - 音乐:
           - media/music/index.md
           - Kpop: media/music/kpop.md
