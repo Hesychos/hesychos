@@ -81,7 +81,9 @@ nav:
   - Study:
       - study/index.md
       - 第一篇笔记: study/hello.md
-      - 杂七杂八小知识: study/debris/杂七杂八小知识.md
+      - 杂七杂八小知识:
+          - study/debris/index.md
+          - HTML、LaTeX、LaTeX Beamer: study/debris/HTML、LaTeX、LaTeX Beamer.md
   - AI:
       - ai/index.md
       - AI 实践探索:
