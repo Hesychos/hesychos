@@ -83,7 +83,7 @@ nav:
       - 第一篇笔记: study/hello.md
       - 杂七杂八小知识:
           - study/debris/index.md
-          - HTML、LaTeX、LaTeX Beamer: study/debris/HTML、LaTeX、LaTeX Beamer.md
+          - HTML、LaTeX、LaTeX Beamer: study/debris/HTML LaTeX LaTeX Beamer.md
   - AI:
       - ai/index.md
       - AI 实践探索:
@@ -91,6 +91,7 @@ nav:
           - Games: ai/experiments/games.md
       - 问题-解决-总结:
           - ai/troubleshooting/index.md
+          - 如何让AI越用越顺手？: ai/troubleshooting/如何让AI越用越顺手？.md
   - Reading:
       - reading/index.md
       - 小说&散文:
