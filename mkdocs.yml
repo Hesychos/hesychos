@@ -89,9 +89,10 @@ nav:
       - AI 实践探索:
           - ai/experiments/index.md
           - Games: ai/experiments/games.md
-      - 问题-解决-总结:
-          - ai/troubleshooting/index.md
-          - 如何让AI越用越顺手？: ai/troubleshooting/如何让AI越用越顺手？.md
+      - 如何让AI越用越顺手？:
+          - ai/如何让AI越用越顺手？/index.md
+          - workflow与skill: ai/如何让AI越用越顺手？/workflow与skill.md
+          - muse: ai/如何让AI越用越顺手？/muse.md
   - Reading:
       - reading/index.md
       - 小说&散文:
