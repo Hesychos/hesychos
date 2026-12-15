@@ -1,5 +1,17 @@
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ 'assets/apple-touch-icon.png' | url }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ 'assets/icon-192.png' | url }}">
+  <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hesychos">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191917" media="(prefers-color-scheme: dark)">
+{% endblock %}
+
 {% block site_nav %}
   {{ super() }}
   {% if not (page and page.is_homepage) %}
