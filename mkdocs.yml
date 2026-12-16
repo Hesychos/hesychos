@@ -80,15 +80,18 @@ nav:
   - Home: index.md
   - Study:
       - study/index.md
-      - 第一篇笔记: study/hello.md
       - 杂七杂八小知识:
           - study/debris/index.md
           - HTML、LaTeX、LaTeX Beamer: study/debris/HTML LaTeX LaTeX Beamer.md
+      - Python复习笔记:
+          - study/python/index.md
+          - 输入、输出与字符串: study/python/输入、输出与字符串.md
   - AI:
       - ai/index.md
       - AI 实践探索:
           - ai/experiments/index.md
           - Games: ai/experiments/games.md
+          - tools: ai/experiments/tools.md
       - 如何让AI越用越顺手？:
           - ai/如何让AI越用越顺手？/index.md
           - workflow与skill: ai/如何让AI越用越顺手？/workflow与skill.md
