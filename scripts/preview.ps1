@@ -6,7 +6,7 @@ try {
     python -m zensical build -f mkdocs.yml
     if ($LASTEXITCODE -ne 0) { throw "zensical build 失败" }
 
-    Write-Host "[2/3] 正在生成词云并加密 Self-talking..." -ForegroundColor Cyan
+    Write-Host "[2/3] 正在注入笔记时间并加密 Inspiration..." -ForegroundColor Cyan
     python scripts/encrypt_site.py
     if ($LASTEXITCODE -ne 0) { throw "encrypt_site.py 失败" }
 

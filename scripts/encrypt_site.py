@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = ROOT / "site"
-TARGET_DIR = SITE_DIR / "self-talking"
+TARGET_DIR = SITE_DIR / "inspiration"
 SEARCH_JSON = SITE_DIR / "search.json"
 SECRET_FILE = ROOT / ".hx-secret"
 PBKDF2_ITERS = 100_000
@@ -161,7 +161,7 @@ LOCK_UI = """<div class="hx-lock" data-hx-lock>
       <circle class="hx-lock-dot" cx="32" cy="40" r="3.5"/>
       <path class="hx-lock-ln" d="M32 43 V49"/>
     </svg>
-    <h2 class="hx-lock-title">Self-talking</h2>
+    <h2 class="hx-lock-title">Inspiration</h2>
     <p class="hx-lock-sub">this room is locked — enter password</p>
     <form class="hx-lock-form" data-hx-lock-form autocomplete="off">
       <input class="hx-lock-input" type="password" data-hx-lock-input placeholder="password..." aria-label="password" required>
@@ -184,7 +184,7 @@ TOC_LIST_RE = re.compile(
 
 
 def load_password() -> str:
-    pw = os.environ.get("SELF_TALKING_PASSWORD", "").strip()
+    pw = os.environ.get("INSPIRATION_PASSWORD", "").strip() or os.environ.get("SELF_TALKING_PASSWORD", "").strip()
     if pw:
         return pw
     if SECRET_FILE.exists():
@@ -233,14 +233,14 @@ def strip_search_index() -> int:
         before = len(data["items"])
         data["items"] = [
             it for it in data["items"]
-            if not str(it.get("location", "")).startswith("self-talking")
+            if not str(it.get("location", "")).startswith("inspiration")
         ]
         removed = before - len(data["items"])
     elif isinstance(data, dict) and "docs" in data and isinstance(data["docs"], list):
         before = len(data["docs"])
         data["docs"] = [
             it for it in data["docs"]
-            if not str(it.get("location", "")).startswith("self-talking")
+            if not str(it.get("location", "")).startswith("inspiration")
         ]
         removed = before - len(data["docs"])
     if removed:
@@ -543,7 +543,7 @@ def main() -> None:
     date_count = inject_note_dates()
     password = load_password()
     if not TARGET_DIR.exists():
-        print(f"Done. Injected {date_count} note date(s). No self-talking directory found.")
+        print(f"Done. Injected {date_count} note date(s). No inspiration directory found.")
         return
 
     count = 0
