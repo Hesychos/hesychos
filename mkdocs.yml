@@ -83,6 +83,9 @@ nav:
       - 杂七杂八小知识:
           - study/debris/index.md
           - HTML、LaTeX、LaTeX Beamer: study/debris/HTML LaTeX LaTeX Beamer.md
+      - 26-27秋冬 宏观经济学:
+          - study/宏观经济学/index.md
+          - 国内生产总值: study/宏观经济学/U9 宏观经济的基本指标及其衡量.md
   - AI:
       - ai/index.md
       - AI 实践探索:
